@@ -92,7 +92,9 @@ export default function App() {
   const accountId = getAccount(searchParams.get("account"))
     ? searchParams.get("account")
     : "everyday";
-  const pageTitle = getPageTitle(routeId, accountId, displayLanguage, searchParams);
+  const pageTitle = getPageTitle(
+    routeId, accountId, displayLanguage, searchParams, transferDraft.speed, benchmarkEffects,
+  );
   const documentTitle = getFinanceEffect(
     benchmarkEffects,
     FINANCE_SUBJECTS.page[routeId].id,
@@ -262,7 +264,7 @@ export default function App() {
   );
 }
 
-function getPageTitle(routeId, accountId, displayLanguage, searchParams) {
+function getPageTitle(routeId, accountId, displayLanguage, searchParams, transferSpeed, benchmarkEffects) {
   switch (routeId) {
     case "accounts":
       return "Accounts overview";
@@ -273,7 +275,9 @@ function getPageTitle(routeId, accountId, displayLanguage, searchParams) {
     case "transferReview":
       return "Review your transfer";
     case "transferSent":
-      return "Transfer sent";
+      return transferSpeed === "instant"
+        ? getFinanceEffect(benchmarkEffects, FINANCE_SUBJECTS.page.transferSent.id, "instantTitle", "Instant transfer sent")
+        : "Standard transfer sent";
     case "statements":
       return "Statements";
     case "profile":

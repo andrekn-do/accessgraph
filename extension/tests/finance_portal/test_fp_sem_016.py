@@ -47,7 +47,7 @@ def test_fp_sem_016_only_seeded_title_is_recovered(finance_spa, finance_browser,
     ))
 
   sent = {"h1": "Transfer sent", "message": "500.00 euros sent to Jordan Weber.", "reference": "FB-2026-000481"}
-  assert seen["clean"] == {"title": "Transfer sent | Fennick Bank", **sent}
+  assert seen["clean"] == {"title": "Standard transfer sent | Fennick Bank", **sent}
   assert seen["seeded"] == {"title": "Transfer failed | Fennick Bank", **sent}
 
   assert score(runs["clean"], CASE, "clean") == (0, 0)

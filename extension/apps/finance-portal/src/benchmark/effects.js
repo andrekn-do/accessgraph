@@ -99,6 +99,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     value: "Transfer failed | Fennick Bank",
   }),
   Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.instantTransferSentTitleStandard,
+    subjectId: FINANCE_SUBJECTS.page.transferSent.id,
+    property: "instantTitle",
+    value: "Standard transfer sent",
+  }),
+  Object.freeze({
     seedId: FINANCE_BENCHMARK_SEEDS.everydayTransactionsTitleSavings,
     subjectId: FINANCE_SUBJECTS.page.transactions.id,
     property: "title",

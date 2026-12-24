@@ -21,7 +21,7 @@ ROUTES = (
   ("transactions", "/transactions", "Everyday account transactions", "Everyday account transactions | Fennick Bank"),
   ("transfer", "/transfer", "Send a transfer", "Send a transfer | Fennick Bank"),
   ("transfer-review", "/transfer/review", "Review your transfer", "Review your transfer | Fennick Bank"),
-  ("transfer-sent", "/transfer/sent", "Transfer sent", "Transfer sent | Fennick Bank"),
+  ("transfer-sent", "/transfer/sent", "Transfer sent", "Standard transfer sent | Fennick Bank"),
   ("statements", "/statements", "Statements", "Statements | Fennick Bank"),
   ("profile", "/profile", "Profile and settings", "Profile and settings | Fennick Bank"),
   ("help", "/help", "Help and support", "Help and support | Fennick Bank"),
