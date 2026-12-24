@@ -56,6 +56,7 @@ export const FINANCE_SUBJECTS = Object.freeze({
     completedHeading: subject("finance.transactions.completedHeading", "completed-heading", "Completed transactions section heading."),
     searchInput: subject("finance.transactions.searchInput", "transaction-search-input", "Transaction search field.", "transaction-search-label"),
     searchResultsHeading: subject("finance.transactions.searchResultsHeading", "search-results-heading", "Search results heading."),
+    exportHeading: subject("finance.transactions.exportHeading", "export-configuration-heading", "Selected transaction export format heading."),
     showFilters: subject("finance.transactions.showFilters", "show-filters", "Show filters disclosure button.", ["show-filters", "filters-panel", "export-panel"]),
     coffeeCornerDetails: subject("finance.transactions.coffeeCornerDetails", "details-p02", "View details link of the Coffee Corner pending transaction."),
     resetFilters: subject("finance.transactions.resetFilters", "reset-filters", "Reset filters button in the transaction filters."),

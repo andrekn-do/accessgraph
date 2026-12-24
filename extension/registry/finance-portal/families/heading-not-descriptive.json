@@ -2,6 +2,74 @@
   "candidate_type": "heading-not-descriptive",
   "variants": [
     {
+      "variant_id": "fp-sem-072",
+      "candidate_type": "heading-not-descriptive",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-072",
+      "workflow_state": "FP-S002 /transactions after choosing Export as CSV",
+      "baseline_behavior": "Selecting Export as CSV opens CSV export options. The filename has no extension until the export is prepared.",
+      "seeded_behavior": "Only the CSV configuration heading reads PDF export options. Preparing the export still produces a simulated CSV filename.",
+      "why_semantic": "Both formats have the same configuration. The preceding Export as CSV action establishes that the heading names the wrong format.",
+      "expected_candidate": {
+        "candidate_type": "heading-not-descriptive",
+        "type": "heading-not-descriptive"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "required",
+      "transition_direction": "backward",
+      "expected_incoming_transition": {
+        "source_benchmark_state_ids": ["FP-S002"],
+        "source_focused_state_name": "transactions-export-choices",
+        "action": {
+          "type": "click",
+          "selector": "#export-panel > button:nth-of-type(1)",
+          "text": "Export as CSV",
+          "accessible_name": "Export as CSV"
+        },
+        "destination_benchmark_state_ids": ["FP-S002"],
+        "destination_focused_state_name": "transactions-export-configuration"
+      },
+      "expected_state": {
+        "benchmark_state_ids": ["FP-S002"],
+        "routes": ["/transactions"]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.transactions.exportHeading",
+          "mutation_property": "text"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "headings",
+        "primary_evidence_key": "heading",
+        "selector_hint": "[data-testid=\"export-configuration-heading\"]",
+        "attributes": {"tag": "h2", "text": "PDF export options", "level": 2},
+        "candidate_evidence": {
+          "primary": {
+            "heading": {
+              "selector": "h2#export-configuration-heading",
+              "text": "PDF export options",
+              "level": 2,
+              "accessible_name": "PDF export options"
+            }
+          }
+        },
+        "context": {
+          "route": "/transactions",
+          "clean_heading": "CSV export options",
+          "purpose_evidence": "The user chose Export as CSV. The shared form has the same Filename, Back and Prepare export controls for both choices."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Bind the observed CSV click to the configuration heading. Compare the clean and seeded forms with a clean PDF control, then verify the simulated output separately."
+    },
+    {
       "variant_id": "fp-sem-032",
       "candidate_type": "heading-not-descriptive",
       "app": "finance-portal",

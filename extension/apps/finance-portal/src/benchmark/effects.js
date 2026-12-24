@@ -57,6 +57,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     value: "export-panel",
   }),
   Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.csvExportHeadingPdf,
+    subjectId: FINANCE_SUBJECTS.transactions.exportHeading.id,
+    property: "text",
+    value: "PDF export options",
+  }),
+  Object.freeze({
     seedId: FINANCE_BENCHMARK_SEEDS.downloadStatementMenuCardActions,
     subjectId: FINANCE_SUBJECTS.statements.downloadMenu.id,
     property: "menuItems",
