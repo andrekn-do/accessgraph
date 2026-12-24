@@ -1,0 +1,155 @@
+{
+  "schema_version": "backward-transition-capture-plan-v1",
+  "formal_capture_source": {
+    "commit": null,
+    "tree": null,
+    "requirement": "Supply separately authorized committed preparation identity, clean source and exact raw application inventory."
+  },
+  "cohort_id": "backward-transition-v1-finance-review-v1",
+  "status": "prepared-not-acquired",
+  "preparation_base": "cf9bff88d691e143b8fbc76fb3763e5ac8e852e0",
+  "retained_runs": 30,
+  "new_case_runs": 4,
+  "replacement_case_runs": 2,
+  "counterfactuals": [
+    {
+      "case_id": "fp-sem-071",
+      "id": "standard",
+      "speed": "standard"
+    },
+    {
+      "case_id": "fp-sem-072",
+      "id": "pdf",
+      "format": "PDF"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "fp-sem-016",
+      "application": "finance-portal",
+      "kind": "recapture",
+      "profiles": {
+        "clean": "finance-portal-clean",
+        "seeded": "finance-portal-fp-sem-016"
+      },
+      "contract": "contracts/fp-sem-016.json",
+      "contract_sha256": "9ebbb27aa5c04b29797dde78f717169a3b5d2376d1131b88e8803ec590a7712d",
+      "focal_states": [
+        "state_0000"
+      ],
+      "state_sequence": [
+        {
+          "label": "transfer-sent",
+          "clean_state": "state_0000",
+          "expected_route": "/transfer/sent",
+          "expected_canonical_state": "FP-S005"
+        }
+      ]
+    },
+    {
+      "case_id": "fp-sem-071",
+      "application": "finance-portal",
+      "kind": "new",
+      "profiles": {
+        "clean": "finance-portal-clean",
+        "seeded": "finance-portal-fp-sem-071"
+      },
+      "contract": "contracts/fp-sem-071.json",
+      "contract_sha256": "387f1b6dc48ec8007b93475c3691937e21dc2c31d100e8a2f9ef710780bd8817",
+      "focal_states": [
+        "state_0001"
+      ],
+      "state_sequence": [
+        {
+          "label": "transfer-review-instant",
+          "clean_state": "state_0000",
+          "expected_route": "/transfer/review",
+          "expected_canonical_state": "FP-S004"
+        },
+        {
+          "label": "transfer-sent",
+          "clean_state": "state_0001",
+          "expected_route": "/transfer/sent",
+          "expected_canonical_state": "FP-S005"
+        }
+      ]
+    },
+    {
+      "case_id": "fp-sem-072",
+      "application": "finance-portal",
+      "kind": "new",
+      "profiles": {
+        "clean": "finance-portal-clean",
+        "seeded": "finance-portal-fp-sem-072"
+      },
+      "contract": "contracts/fp-sem-072.json",
+      "contract_sha256": "65bb82eaeb2b6f9bd01cfdcf1b39d73f5658eaabf02e498d4304e8d9ddd80148",
+      "focal_states": [
+        "state_0001"
+      ],
+      "state_sequence": [
+        {
+          "label": "transactions-export-choices",
+          "clean_state": "state_0000",
+          "expected_route": "/transactions",
+          "expected_canonical_state": "FP-S002"
+        },
+        {
+          "label": "transactions-export-configuration",
+          "clean_state": "state_0001",
+          "expected_route": "/transactions",
+          "expected_canonical_state": "FP-S002"
+        }
+      ]
+    }
+  ],
+  "reviewed_application_sources": {
+    "finance-portal": {
+      "file_count": 45,
+      "sha256": "103efc2900aa9192c7dc7c6e1ebf90c8118f6b882ffaf6201a1d73600a8402e6"
+    }
+  },
+  "validation_inputs": {
+    "capture-plan.json": "4a7d36a91e971f777983da2ac5d1e67f9ed5588c14a6bc0422a6373ba7f871de",
+    "combined-evidence.sha256": "2a4de1a537bf7859273ba54ab40a1a53444db049a846050e0c765851f6fd5a3d",
+    "cohort-tracker.csv": "f30a78f72ce8eb8bfd078863403e269a56557911350b163d257111a675608227",
+    "cohort-membership.json": "f5cf43e1bbc802c2f34bb20d1b7a4686bdc5eb078fa6b63d94a6cbc6db943a13",
+    "validation-manifest.json": "161bcaef3b73565de71e030d98cbba6db8761ed691ec1b24917fb04ab01bda28",
+    "graph-validation-requirements.json": "40253e47da34df4e597772b4758fa7bafb79fb22790a59383ce457db16a8634c",
+    "graph-inventory.json": "056524d806f3cde6e759e97ee09167eba0e9208c28a1b916feaef05050ebd1c0",
+    "cp-sem-066-reference-recipes.json": "57817f9bf33c2320445da89c3068d02cf244b3e310987f1c0be8635362e9ac00",
+    "contracts/tm-sem-005.json": "9a2b284ed24981b4cd6b0eb5028015d1dfad8bc34a58b5e7ea61b9b46032dbbd",
+    "contracts/tm-sem-006.json": "a7edfec65c210fc88a6e8e4c2a355de3006b4721f64d7fbe72e432c34fb32848",
+    "contracts/tm-sem-010.json": "022372414170d4ad381a1d655640b7407a1f6971cc5e74a61311f0200786a675",
+    "contracts/tm-sem-015.json": "1d6cffbcd3d97cb1ceb5bc043189de938bd9312fae6de1883b693f71585152ca",
+    "contracts/tm-sem-115.json": "4f5960f736d9bfc6cf502c0ffce0ee891cb047d619c35690819a37c35dedc219",
+    "contracts/cp-sem-066.json": "e25cce55ee556792fe32b942f27b055dd7446869758e4d904ff6f4669ff53db2",
+    "contracts/cp-sem-074.json": "fdd9626fbbd8a3fc36709b92fe7282c3346ffd38fb1360d78de81ad529b46102",
+    "checkout-review-v1/validation-manifest.json": "783f6cca71968ca6cf35fbe50cdcc37fd025ea7f70576273562e9fc04534032c",
+    "checkout-review-v1/graph-validation-requirements.json": "0b1d730f468439c7a3d8381bace966975566c2bbfc762165994d7a218367b9b5",
+    "checkout-review-v1/graph-inventory.json": "e97ee91c5e6981495d5acbd7c130fb9304abaea6c4194bbbacb4bc88d2877207",
+    "checkout-review-v1/cohort-membership.json": "623f9a277e488d5f40afd6330c440f2489031c1e75aee779f2dfca5fbba72f5c",
+    "checkout-review-v1/checkout-tracker.csv": "06145f79b41a0ac00caa5b8cd261a8bb744b8a4ceb7a0fbfcaba82cf65be768a",
+    "../../../benchmarks/registry/families/table-header-association-mismatch.json": "c3dbd6a023e695d2a431344ef91af2bc187a311edc907baaf21937f70046d2a4",
+    "../../../benchmarks/registry/families/heading-not-descriptive.json": "195b9d41acb59d7703c1a46adfe34a4f53640efbc17d3c9188216c6b595ca1b4",
+    "checkout-review-v1/capture-plan.json": "aa260ddda6adf29dfbf347cd5a964124cf587d04199d5468d2af529a69a08cd3",
+    "checkout-review-v1/checkout-evidence.sha256": "06183dc6eae1ce504eb659f3e71abbb12a5dff9f38df33d958259dea84aeb1eb",
+    "finance-recapture-plan.md": "1c461eae9c4ae830f5874757e8111be290885493e1cd6f77364c6c727351eda3",
+    "checkout-review-v1/contracts/co-sem-074.json": "3afdd76c55933108b53b4d4a088ebcf05362d2177b268bdd086488e351c1a509",
+    "checkout-review-v1/contracts/co-sem-075.json": "8e1d34c38f791e2a7b1626be02610c9047f8f7fa3aa0bc5544ecbb9bd5dd7f88",
+    "checkout-review-v1/contracts/co-sem-131.json": "8226fc32576480c2151f3e00471806e2d8fddf6dbecb146b2384aa7d99781bca",
+    "checkout-review-v1/contracts/co-sem-132.json": "43e4ca99c3d24fa917ab7f1e28aaa58956e55f7b8c7f8c308e85e2fc7ad94df4",
+    "checkout-review-v1/contracts/co-sem-141.json": "00831636f5a6209fdd6de52eefb0604f3376c1de9835e7db5a57d32954aeed05",
+    "checkout-review-v1/contracts/co-sem-142.json": "26a29c18902b4e0ce9ef1f801a9f6ee536d75696520ec9ab2ab1cf0b3888f0aa",
+    "finance-review-v1/contracts/fp-sem-016.json": "9ebbb27aa5c04b29797dde78f717169a3b5d2376d1131b88e8803ec590a7712d",
+    "finance-review-v1/contracts/fp-sem-071.json": "387f1b6dc48ec8007b93475c3691937e21dc2c31d100e8a2f9ef710780bd8817",
+    "finance-review-v1/contracts/fp-sem-072.json": "65bb82eaeb2b6f9bd01cfdcf1b39d73f5658eaabf02e498d4304e8d9ddd80148",
+    "finance-review-v1/validation-manifest.json": "1919c99d4f69b0f11aada6f213ca19333bbec93dda0dfde5aa539203c9ebf365",
+    "finance-review-v1/cohort-membership.json": "9bc05e4dbdcbaf822f2e937247c9b8bbec1e90b21aef79882997709b1844165f",
+    "finance-review-v1/graph-inventory.json": "97568c60cc163d6ca68d85edf8ec8527b13b20bd9d1d722bf7c1e88bedc58a0f",
+    "finance-review-v1/graph-validation-requirements.json": "d187cf15de89b19e4f0a058a5807519bb32870671bea217da14d71440b4d5399",
+    "finance-review-v1/cohort-tracker.csv": "b1bed38ccc9721e4403b16523735538416584d0525b3e17efc973c144931c9b5",
+    "../../registry/finance-portal/families/page-title-not-descriptive.json": "ce125ab2eea68b592763e45954ff3f3efefc248e5e1d75225635268e6ce90467",
+    "../../registry/finance-portal/families/heading-not-descriptive.json": "4ecfee3be724590b17af60bd47aae6f6ef8ab0db055b87e23b3b6eb9158a188b"
+  }
+}

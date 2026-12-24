@@ -18,6 +18,9 @@ from importlib.metadata import version
 from pathlib import Path
 from contextlib import contextmanager
 
+from extension.scripts.finance_portal import runner as finance
+from extension.scripts.finance_portal.spa_process import build_finance_app, open_finance_spa
+from extension.tests.finance_portal.helpers import capture as capture_finance_state, trigger_for
 from extension.scripts.course_portal.runner import open_course_portal_run
 from extension.scripts.course_portal.spa_process import build_course_portal_app, open_course_portal_spa
 from extension.scripts.task_manager.runner import open_task_manager_run, capture_task_manager_transition
@@ -37,6 +40,9 @@ APPLICATIONS = ("task-manager", "course-portal")
 CHECKOUT_BATCH = COHORT / "checkout-review-v1"
 CHECKOUT_PLAN = CHECKOUT_BATCH / "capture-plan.json"
 CHECKOUT_CASES = ("co-sem-074", "co-sem-075", "co-sem-131", "co-sem-132", "co-sem-141", "co-sem-142")
+FINANCE_BATCH = COHORT / "finance-review-v1"
+FINANCE_PLAN = FINANCE_BATCH / "capture-plan.json"
+FINANCE_CASES = ("fp-sem-016", "fp-sem-071", "fp-sem-072")
 
 
 def sha256_file(path: Path) -> str:
@@ -67,7 +73,7 @@ def _directory_inventory(root: Path) -> dict:
 def _application_relative(application: str) -> str:
   if application == "checkout-flow":
     return "benchmarks/local-spas/checkout-flow"
-  if application not in APPLICATIONS:
+  if application not in (*APPLICATIONS, "finance-portal"):
     raise RuntimeError(f"Unsupported cohort application: {application}")
   return f"extension/apps/{application}"
 
@@ -125,7 +131,8 @@ def _build_provenance(application: str, plan: dict, commit: str, tree: str) -> d
     if result.returncode:
       raise RuntimeError(f"Checkout build failed: {result.stdout}\n{result.stderr}")
   else:
-    build = build_task_manager_app if application == "task-manager" else build_course_portal_app
+    build = {"task-manager": build_task_manager_app, "course-portal": build_course_portal_app,
+             "finance-portal": build_finance_app}[application]
     result = build()
   require_committed_source(commit, tree)
   if application_source_inventory(application) != source:
@@ -446,11 +453,10 @@ def load_checkout_plan() -> dict:
   return plan
 
 
-def verify_retained_checkout_batch_inputs() -> dict[str, str]:
-  """Verify the published seven-case package without rewriting its identities."""
-  root = COHORT / "evidence"
+def _verify_published_inputs(batch: Path, index: str, count: int) -> dict[str, str]:
+  root = batch / "evidence"
   inventory = {}
-  for line in (COHORT / "combined-evidence.sha256").read_text(encoding="utf-8").splitlines():
+  for line in (batch / index).read_text(encoding="utf-8").splitlines():
     digest, relative = line.split("  ", 1)
     if relative in inventory or sha256_file(root / relative) != digest:
       raise RuntimeError(f"Retained evidence digest mismatch: {relative}")
@@ -459,11 +465,15 @@ def verify_retained_checkout_batch_inputs() -> dict[str, str]:
     raise RuntimeError("Retained evidence inventory differs")
   runs = {str(Path(relative).parent.as_posix()): digest for relative, digest in inventory.items()
           if relative.endswith("/source-provenance.json")}
-  if len(runs) != 16:
-    raise RuntimeError("Expected sixteen retained runs")
+  if len(runs) != count:
+    raise RuntimeError(f"Expected {count} retained runs")
   for relative, digest in runs.items():
     _verified_saved_run(root / relative, digest)
   return runs
+
+
+def verify_retained_checkout_batch_inputs() -> dict[str, str]:
+  return _verify_published_inputs(COHORT, "combined-evidence.sha256", 16)
 
 
 def checkout_manifest_preflight() -> dict:
@@ -604,16 +614,7 @@ def _checkout_preview():
 
 
 def _verify_checkout_run(run: Path, case: dict, *, counterfactual: dict | None = None) -> None:
-  metadata = json.loads((run / "run_metadata.json").read_bytes())
-  observed = [(s["state_id"], s["focused_state_name"], s["route"], s["benchmark_state_id"])
-              for s in metadata["states"]]
-  expected = [(s["clean_state"], s["label"], s["expected_route"], s["expected_canonical_state"])
-              for s in case["state_sequence"]]
-  if observed != expected:
-    raise RuntimeError(f"Recorded Checkout state identities differ: {run}")
-  edges = json.loads((run / "transitions.json").read_bytes())
-  if [(e["from"], e["to"]) for e in edges] != [(a[0], b[0]) for a, b in zip(expected, expected[1:])]:
-    raise RuntimeError(f"Recorded Checkout path differs: {run}")
+  _verify_recorded_path(run, case)
   if case["case_id"] == "co-sem-142":
     source = run / "states/state_0003"
     destination = run / "states/state_0004"
@@ -700,6 +701,318 @@ def capture_checkout_batch(output: Path, commit: str, tree: str) -> None:
     handle.write("\n")
 
 
+def load_finance_plan() -> dict:
+  plan = json.loads(FINANCE_PLAN.read_bytes())
+  for path, digest in plan["validation_inputs"].items():
+    if sha256_file(COHORT / path) != digest:
+      raise RuntimeError(f"Finance validation input differs: {path}")
+  if (tuple(case["case_id"] for case in plan["cases"]) != FINANCE_CASES
+      or (plan["retained_runs"], plan["new_case_runs"], plan["replacement_case_runs"]) != (30, 4, 2)
+      or plan["counterfactuals"] != [
+        {"case_id": "fp-sem-071", "id": "standard", "speed": "standard"},
+        {"case_id": "fp-sem-072", "id": "pdf", "format": "PDF"},
+      ]):
+    raise RuntimeError("Unexpected Finance capture scope")
+  for case in plan["cases"]:
+    cid = case["case_id"]
+    contract = FINANCE_BATCH / case["contract"]
+    if (case["contract"] != f"contracts/{cid}.json" or sha256_file(contract) != case["contract_sha256"]
+        or case["profiles"] != {"clean": finance.FINANCE_CLEAN_PROFILE, "seeded": f"finance-portal-{cid}"}):
+      raise RuntimeError(f"Unexpected Finance contract or profile: {cid}")
+  _check_finance_bindings(plan)
+  return plan
+
+
+def _check_finance_bindings(plan: dict) -> None:
+  from extension.tools.artifact_isolation import contract_from_dict, _check_provenance
+
+  from extension.tests.finance_portal.helpers import registry_variant
+
+  source = application_source_inventory("finance-portal")
+  if {k: source[k] for k in ("file_count", "sha256")} != plan["reviewed_application_sources"]["finance-portal"]:
+    raise RuntimeError("Finance application inventory changed")
+  for case in plan["cases"]:
+    contract = contract_from_dict(json.loads((FINANCE_BATCH / case["contract"]).read_bytes()))
+    if _check_provenance(contract, REPO)["status"] != "PASS":
+      raise RuntimeError(f"Invalid Finance profile binding: {case['case_id']}")
+    _check_finance_registry(case, registry_variant(case["case_id"]))
+
+
+def _check_finance_registry(case: dict, variant: dict) -> None:
+  data = json.loads((FINANCE_BATCH / case["contract"]).read_bytes())
+  sequence = [{key: state[key] for key in ("label", "clean_state", "expected_route", "expected_canonical_state")}
+              for state in data["states"]]
+  destination = sequence[-1]
+  if (data["case_id"] != case["case_id"] or data["profile"] != variant["profile"]
+      or sequence != case["state_sequence"] or case["focal_states"] != [destination["clean_state"]]
+      or variant["expected_state"] != {"routes": [destination["expected_route"]],
+                                       "benchmark_state_ids": [destination["expected_canonical_state"]]}):
+    raise RuntimeError(f"Finance destination differs: {case['case_id']}")
+  incoming = variant.get("expected_incoming_transition")
+  if case["case_id"] == "fp-sem-016":
+    if incoming or data["transition"] or len(sequence) != 1:
+      raise RuntimeError("The replacement receipt must remain isolated")
+    return
+  source, destination = sequence
+  if (variant["graph_context_needed"] != "required" or variant["transition_direction"] != "backward"
+      or incoming["source_focused_state_name"] != source["label"]
+      or incoming["destination_focused_state_name"] != destination["label"]
+      or incoming["source_benchmark_state_ids"] != [source["expected_canonical_state"]]
+      or incoming["destination_benchmark_state_ids"] != [destination["expected_canonical_state"]]
+      or not all(incoming["action"].items() <= data["transition"][side]["trigger"].items()
+                 for side in ("clean", "seeded"))):
+    raise RuntimeError(f"Finance incoming transition differs: {case['case_id']}")
+
+
+def finance_retained_runs() -> dict[str, tuple[Path, str]]:
+  original = verify_retained_checkout_batch_inputs()
+  retained = {name: (COHORT / "evidence" / name, digest) for name, digest in original.items()}
+  checkout_runs = _verify_published_inputs(CHECKOUT_BATCH, "checkout-evidence.sha256", 14)
+  expected = {f"cases/{cid}/{side}" for cid in CHECKOUT_CASES for side in ("clean", "seeded")}
+  expected.update(f"counterfactuals/{control['id']}" for control in load_checkout_plan()["counterfactuals"])
+  if set(checkout_runs) != expected or expected.intersection(retained):
+    raise RuntimeError("Retained Checkout scope differs")
+  for relative, digest in checkout_runs.items():
+    retained[relative] = (CHECKOUT_BATCH / "evidence" / relative, digest)
+  return retained
+
+
+def _copy_finance_inputs(root: Path, retained: dict) -> None:
+  for relative, (source, digest) in retained.items():
+    shutil.copytree(source, root / relative)
+    _verified_saved_run(root / relative, digest)
+
+
+def finance_manifest_preflight(root: Path) -> dict:
+  from extension.tools.validate_artifact_contracts import load_expected_case_ids, validate_manifest
+
+  result = validate_manifest(
+    FINANCE_BATCH / "validation-manifest.json", root,
+    load_expected_case_ids(FINANCE_BATCH / "cohort-membership.json"),
+    graph_reference_root=root / "references", graph_recipes_path=COHORT / "cp-sem-066-reference-recipes.json",
+    graph_requirements_path=FINANCE_BATCH / "graph-validation-requirements.json",
+    tracker_path=FINANCE_BATCH / "cohort-tracker.csv", graph_inventory_path=FINANCE_BATCH / "graph-inventory.json",
+    checkout_tracker_path=CHECKOUT_BATCH / "checkout-tracker.csv",
+  )
+  references = result["destination_graph_references"]["cp-sem-066"]
+  if result["cases"] != {
+    **{c["case_id"]: "PASS" for c in load_plan()["cases"] + load_checkout_plan()["cases"]},
+    **{cid: "INSUFFICIENT_EVIDENCE" for cid in FINANCE_CASES},
+  } or len(references) != 2 or any(ref["status"] != "PASS" for ref in references.values()):
+    raise RuntimeError("Combined manifest preflight did not preserve the thirteen retained cases and references")
+  return result
+
+
+def finance_preflight() -> dict:
+  """Exercise the real validator on a disposable union; no browser, build or acquisition."""
+  from tempfile import TemporaryDirectory
+
+  load_finance_plan()
+  retained = finance_retained_runs()
+  with TemporaryDirectory(prefix="finance-preflight-") as scratch:
+    _copy_finance_inputs(Path(scratch), retained)
+    return finance_manifest_preflight(Path(scratch))
+
+
+async def capture_finance_case(browser, base_url: str, case: dict, side: str, run_dir: Path,
+                               *, control: dict | None = None) -> dict:
+  from playwright.async_api import expect
+
+  cid = case["case_id"]
+  if control and (side != "clean" or control["case_id"] != cid):
+    raise RuntimeError("Finance controls must use the corresponding clean profile")
+  profile = case["profiles"][side]
+  contract = json.loads((FINANCE_BATCH / case["contract"]).read_bytes())
+  export = cid == "fp-sem-072"
+  target = "transactions" if export else ("transfer" if cid == "fp-sem-071" else "transfer-sent")
+  async with finance.open_finance_run(browser, base_url=base_url, profile=profile, target_state=target) as run:
+    page = _CaretPreservingPage(run.page)
+    recorder = FocusedRunRecorder(run_dir=run_dir, app_name="finance-portal",
+                                  benchmark_name=f"finance-portal-{profile}",
+                                  source_script="extension/scripts/backward_transition_capture.py")
+    path = []
+    observed = {"profile_observed": profile, "screenshot_caret": "initial"}
+
+    async def record(state, name, parent=None, trigger=None):
+      before = await page.content()
+      await capture_finance_state(
+        page, run_dir, label=profile, state=state, focused_state_name=name, action_path=list(path),
+        recorder=recorder, parent=parent, transition_text=trigger["accessible_name"] if trigger else None,
+        trigger=trigger,
+      )
+      if await page.content() != before:
+        raise RuntimeError(f"Focused recording changed the DOM: {name}")
+
+    delta = contract["states"][-1]["dom_differences"][0]
+    expected = delta["seeded" if control else side]
+    parent = trigger = None
+    if contract["transition"]:
+      parent = case["state_sequence"][0]["label"]
+      action = contract["transition"][side]["trigger"].copy()
+      if export:
+        # One navigation path for CSV and PDF. Never toggle filters or prepare the file here.
+        await page.get_by_test_id("export-options").click()
+        path = ["Open Transactions", "Export options"]
+        if control:
+          action.update(selector="#export-panel > button:nth-of-type(2)",
+                        text="Export as PDF", accessible_name="Export as PDF")
+        await record("transactions", parent)
+      else:
+        speed = control["speed"] if control else "instant"
+        await finance.fill_canonical_transfer(page)
+        await page.get_by_test_id(f"speed-{speed}").check()
+        await page.get_by_test_id("review-transfer").click()
+        await page.wait_for_url("**/transfer/review")
+        instant = speed == "instant"
+        speed_text = "Instant (0.50 euro fee)" if instant else "Standard (1-2 days)"
+        await expect(page.get_by_test_id("summary-speed")).to_have_text(speed_text)
+        await expect(page.get_by_test_id("summary-amount")).to_have_text("500.00 euros")
+        if control:
+          parent = "transfer-review-standard"
+          action.update(text="Pay 500.00 euros", accessible_name="Pay 500.00 euros")
+        path = ["Fill transfer form", f"Select {speed}", "Review transfer"]
+        await record("transfer-review", parent)
+
+      selector = action["selector"]
+      button = page.locator(selector)
+      trigger = await trigger_for(button, selector)
+      if not action.items() <= trigger.items():
+        raise RuntimeError(f"Unexpected Finance action: {trigger}")
+      path.append(trigger["accessible_name"])
+      await button.click()
+      observed["incoming_trigger"] = trigger
+    else:
+      # Preserve the historical isolated receipt: the runner already completed Standard.
+      path = ["Fill transfer form", "Review transfer", "Pay 500.00 euros"]
+
+    if export:
+      await expect(page.get_by_test_id("export-configuration-heading")).to_have_text(expected)
+      await expect(page.get_by_label("Filename", exact=True)).to_have_value("transactions")
+      await expect(page.get_by_label("Filename", exact=True)).to_be_focused()
+    else:
+      await page.wait_for_url("**/transfer/sent")
+      await expect(run.page).to_have_title(expected)
+      await expect(page.locator("main h1")).to_have_text("Transfer sent")
+      await expect(page.get_by_test_id("sent-message")).to_have_text(
+        f"500.00 euros sent to {finance.CANONICAL_RECIPIENT_NAME}.")
+      await expect(page.get_by_test_id("sent-reference")).to_have_text(finance.CANONICAL_REFERENCE)
+    await record("transactions" if export else "transfer-sent", case["state_sequence"][-1]["label"],
+                 parent, trigger)
+    recorder.write_run_artifacts()
+    return observed
+
+
+def _verify_recorded_path(run: Path, case: dict, *, source_label: str | None = None):
+  metadata = json.loads((run / "run_metadata.json").read_bytes())
+  observed = [(s["state_id"], s["focused_state_name"], s["route"], s["benchmark_state_id"])
+              for s in metadata["states"]]
+  expected = [(s["clean_state"], s["label"], s["expected_route"], s["expected_canonical_state"])
+              for s in case["state_sequence"]]
+  if source_label:
+    expected[0] = (expected[0][0], source_label, *expected[0][2:])
+  if observed != expected:
+    raise RuntimeError(f"Recorded focused state identities differ: {run}")
+  edges = json.loads((run / "transitions.json").read_bytes())
+  if [(e["from"], e["to"]) for e in edges] != [(a[0], b[0]) for a, b in zip(expected, expected[1:])]:
+    raise RuntimeError(f"Recorded focused path differs: {run}")
+  return metadata, edges
+
+
+def _verify_finance_run(run: Path, case: dict, observed_run: dict, control: dict | None = None) -> None:
+  source = "transfer-review-standard" if control and control["id"] == "standard" else None
+  metadata, edges = _verify_recorded_path(run, case, source_label=source)
+  if edges:
+    if (metadata["states"][1]["parent_state_id"] != "state_0000"
+        or edges[0]["action"]["primary_trigger"] != observed_run["incoming_trigger"]):
+      raise RuntimeError("Recorded Finance action or parent differs")
+  if case["case_id"] == "fp-sem-071":
+    review = (run / "states/state_0000/dom.html").read_text(encoding="utf-8")
+    if ("Standard (" if control else "Instant (") not in review:
+      raise RuntimeError("Transfer speed missing from Review")
+  if case["case_id"] == "fp-sem-072":
+    destination = run / "states/state_0001"
+    # The recorded incoming action is intentionally present in graph context, not in the form.
+    for filename in ("dom.html", "aria_snapshot.json"):
+      if b"CSV" in (destination / filename).read_bytes() and (control or observed_run["profile_observed"] != finance.FINANCE_CLEAN_PROFILE):
+        raise RuntimeError(f"Independent CSV cue in {filename}")
+
+
+def _check_finance_control(output: Path, case: dict, run: Path) -> None:
+  focal = case["focal_states"][0]
+  seeded = output / "cases" / case["case_id"] / "seeded" / "states" / focal
+  other = run / "states" / focal
+  for filename in ("dom.html", "screenshot.png"):
+    if (seeded / filename).read_bytes() != (other / filename).read_bytes():
+      raise RuntimeError(f"Clean control differs from seeded destination: {filename}")
+  from extension.tools.artifact_isolation import _normalise_ax
+  if (_normalise_ax(json.loads((seeded / "aria_snapshot.json").read_bytes())["raw"])
+      != _normalise_ax(json.loads((other / "aria_snapshot.json").read_bytes())["raw"])):
+    raise RuntimeError("Clean control destination accessibility differs")
+
+
+def finance_schedule(plan: dict):
+  for case in plan["cases"]:
+    for side in ("clean", "seeded"):
+      yield f"cases/{case['case_id']}/{side}", case, side, None
+  by_id = {case["case_id"]: case for case in plan["cases"]}
+  for control in plan["counterfactuals"]:
+    yield f"counterfactuals/{control['id']}", by_id[control["case_id"]], "clean", control
+
+
+async def _capture_finance_batch(base_url, plan, output, provenance):
+  from playwright.async_api import async_playwright
+
+  async with async_playwright() as manager:
+    browser = await manager.chromium.launch(headless=True)
+    try:
+      provenance = {**provenance, "browser_version": browser.version}
+      for relative, case, side, control in finance_schedule(plan):
+        _verify_build(provenance)
+        run = output / relative
+        if run.exists():
+          raise RuntimeError(f"Capture output already exists: {run}")
+        observed = await capture_finance_case(browser, base_url, case, side, run, control=control)
+        _verify_finance_run(run, case, observed, control)
+        if control:
+          _check_finance_control(output, case, run)
+        _bind_run(run, provenance, plan_path=FINANCE_PLAN, case_id=case["case_id"],
+                  side=side, profile=case["profiles"][side], contract_sha256=case["contract_sha256"],
+                  counterfactual=control, **observed)
+    finally:
+      await browser.close()
+
+
+def capture_finance_batch(output: Path, commit: str, tree: str) -> None:
+  require_committed_source(commit, tree)
+  plan = load_finance_plan()
+  output = output.resolve()
+  if output.exists() or output.is_relative_to(REPO.resolve()):
+    raise RuntimeError("Capture requires a fresh external output directory")
+  inputs = finance_retained_runs()
+  output.mkdir()
+  _copy_finance_inputs(output, inputs)
+  finance_manifest_preflight(output)
+  provenance = _build_provenance("finance-portal", plan, commit, tree)
+  with open_finance_spa(build=False) as server:
+    asyncio.run(_capture_finance_batch(server.base_url, plan, output, provenance))
+  _verify_build(provenance)
+  retained = {name: digest for name, (_, digest) in inputs.items()}
+  new_runs = {relative for relative, *_ in finance_schedule(plan)}
+  actual = {p.parent.relative_to(output).as_posix() for p in output.rglob("source-provenance.json")}
+  if actual != set(retained) | new_runs:
+    raise RuntimeError("Combined Finance run inventory differs")
+  new_digests = {relative: sha256_file(output / relative / "source-provenance.json") for relative in sorted(new_runs)}
+  for relative, digest in {**retained, **new_digests}.items():
+    _verified_saved_run(output / relative, digest)
+  composition = {"status": "captured-not-validated", "retained_runs": retained,
+                 "finance_runs": new_digests,
+                 "finance_source": {"commit": commit, "tree": tree},
+                 "finance_capture_plan_sha256": sha256_file(FINANCE_PLAN)}
+  with (output / "finance-composition.json").open("x", encoding="utf-8") as handle:
+    json.dump(composition, handle, indent=2)
+    handle.write("\n")
+
+
 def main() -> None:
   parser = argparse.ArgumentParser(description=__doc__)
   parser.add_argument("--capture", action="store_true", required=True)
@@ -709,10 +1022,13 @@ def main() -> None:
   parser.add_argument("--recapture-from", type=Path,
                       help="Retain fourteen verified original runs and recapture only the cp-sem-066 pair")
   parser.add_argument("--checkout-review", action="store_true", help="Retain the sixteen prior runs; acquire the twelve Checkout runs and two clean controls")
+  parser.add_argument("--finance-review", action="store_true", help="Retain thirty prior runs and capture eight Finance runs")
   args = parser.parse_args()
-  if args.checkout_review and args.recapture_from is not None:
-    parser.error("--checkout-review and --recapture-from are mutually exclusive")
-  if args.checkout_review:
+  if sum((args.checkout_review, args.finance_review, args.recapture_from is not None)) > 1:
+    parser.error("Choose only one capture batch")
+  if args.finance_review:
+    capture_finance_batch(args.output, args.commit, args.tree)
+  elif args.checkout_review:
     capture_checkout_batch(args.output, args.commit, args.tree)
   elif args.recapture_from is not None:
     recapture_cp_sem_066(args.recapture_from, args.output, args.commit, args.tree)

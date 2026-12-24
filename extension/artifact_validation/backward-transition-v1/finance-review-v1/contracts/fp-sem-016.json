@@ -1,0 +1,51 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-016",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-016",
+  "effects": [
+    {
+      "seed_id": "fp-sem-016",
+      "subject_id": "finance.page.transferSent",
+      "property": "title",
+      "value": "Transfer failed | Fennick Bank"
+    }
+  ],
+  "mutation_targets": [
+    "finance-document"
+  ],
+  "states": [
+    {
+      "label": "transfer-sent",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/transfer/sent",
+      "expected_canonical_state": "FP-S005",
+      "dom_differences": [
+        {
+          "path": "testid:finance-document>head[0]>title[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Standard transfer sent | Fennick Bank",
+          "seeded": "Transfer failed | Fennick Bank"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": null,
+  "draft_review": {
+    "status": "review-pending",
+    "capture_status": "not-acquired",
+    "version": "finance-review-v1",
+    "historical_contract": {
+      "case_id": "fp-sem-016",
+      "sha256": "42239c1f61e79843fde2534aae1e6f072381c164a38e8643e5d1cac70287f2fb"
+    },
+    "formal_approval_created": false,
+    "expected_changes_derived_before_new_seeded_comparison": true,
+    "manual_decisions": [
+      "Standard clean title only; retain historical failure effect and exact text-node isolation."
+    ]
+  }
+}

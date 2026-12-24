@@ -1,0 +1,339 @@
+{
+  "schema_version": "graph-validation-requirements-v1",
+  "cohort_id": "backward-transition-v1-finance-review-v1",
+  "status": "review-pending-not-acquired",
+  "cases": [
+    {
+      "case_id": "tm-sem-015",
+      "application": "task-manager",
+      "destination_relation": "equivalent",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "state_0000",
+        "seeded_state": "state_0000",
+        "route": "/tasks/completed",
+        "canonical_state": "TM-S11"
+      },
+      "clean_destination": {
+        "state": "state_0001",
+        "route": "/tasks/completed",
+        "canonical_state": "TM-S13",
+        "url": "/tasks/completed",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"delete-task-dialog-confirm\"]",
+          "data_testid": "delete-task-dialog-confirm",
+          "dom_path": "dialog#delete-task-dialog>div:nth-of-type(3)>button:nth-of-type(2)",
+          "text": "Delete",
+          "accessible_name": "Delete",
+          "button_type": "button",
+          "tag_name": "button"
+        }
+      },
+      "seeded_destination": {
+        "state": "state_0001",
+        "route": "/tasks/completed",
+        "canonical_state": "TM-S13",
+        "url": "/tasks/completed",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"delete-task-dialog-confirm\"]",
+          "data_testid": "delete-task-dialog-confirm",
+          "dom_path": "dialog#delete-task-dialog>div:nth-of-type(3)>button:nth-of-type(2)",
+          "text": "Save changes",
+          "accessible_name": "Save changes",
+          "button_type": "button",
+          "tag_name": "button"
+        }
+      },
+      "inventory_membership": "remaining"
+    },
+    {
+      "case_id": "tm-sem-115",
+      "application": "task-manager",
+      "destination_relation": "equivalent",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "state_0000",
+        "seeded_state": "state_0000",
+        "route": "/tasks",
+        "canonical_state": "TM-S0"
+      },
+      "clean_destination": {
+        "state": "state_0001",
+        "route": "/tasks",
+        "canonical_state": "TM-S16",
+        "url": "/tasks",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"task-delete-task-review-copy\"]",
+          "data_testid": "task-delete-task-review-copy",
+          "text": "Delete",
+          "accessible_name": "Delete Review consent wording"
+        }
+      },
+      "seeded_destination": {
+        "state": "state_0001",
+        "route": "/tasks",
+        "canonical_state": "TM-S16",
+        "url": "/tasks",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"task-delete-task-review-copy\"]",
+          "data_testid": "task-delete-task-review-copy",
+          "text": "Delete",
+          "accessible_name": "Delete Review consent wording"
+        }
+      },
+      "inventory_membership": "remaining"
+    },
+    {
+      "case_id": "cp-sem-066",
+      "application": "course-portal",
+      "destination_relation": "different",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "source",
+        "seeded_state": "source",
+        "route": "/enroll",
+        "canonical_state": "CP-S010"
+      },
+      "clean_destination": {
+        "state": "result",
+        "route": "/enroll",
+        "canonical_state": "CP-S010",
+        "url": "/enroll",
+        "trigger": {
+          "data_testid": "enroll-submit",
+          "text": "Save and continue",
+          "accessible_name": "Save and continue"
+        }
+      },
+      "seeded_destination": {
+        "state": "result",
+        "route": "/enroll",
+        "canonical_state": "CP-S010",
+        "url": "/enroll",
+        "trigger": {
+          "data_testid": "enroll-submit",
+          "text": "Save and continue",
+          "accessible_name": "Save and continue"
+        }
+      },
+      "inventory_membership": "remaining",
+      "destination_references": {
+        "clean": "course-cp-sem-066-natural-step2-backward-v1",
+        "seeded": "course-cp-sem-066-initialized-step1-saved-backward-v1"
+      }
+    },
+    {
+      "case_id": "cp-sem-074",
+      "application": "course-portal",
+      "destination_relation": "equivalent",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "enroll-course-choice-visual-design",
+        "seeded_state": "enroll-course-choice-visual-design",
+        "route": "/enroll",
+        "canonical_state": "CP-S010"
+      },
+      "clean_destination": {
+        "state": "enroll-confirmation",
+        "route": "/enroll",
+        "canonical_state": "CP-S010",
+        "url": "/enroll",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"enroll-confirm\"]",
+          "data_testid": "enroll-confirm",
+          "text": "Enroll in Visual Design Foundations",
+          "accessible_name": "Enroll in Visual Design Foundations"
+        }
+      },
+      "seeded_destination": {
+        "state": "enroll-confirmation",
+        "route": "/enroll",
+        "canonical_state": "CP-S010",
+        "url": "/enroll",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"enroll-confirm\"]",
+          "data_testid": "enroll-confirm",
+          "text": "Enroll in Visual Design Foundations",
+          "accessible_name": "Enroll in Visual Design Foundations"
+        }
+      },
+      "inventory_membership": "remaining"
+    },
+    {
+      "case_id": "co-sem-141",
+      "application": "checkout-flow",
+      "destination_relation": "equivalent",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "state_0004",
+        "seeded_state": "state_0004",
+        "route": "/checkout/review",
+        "canonical_state": "CO-S005"
+      },
+      "clean_destination": {
+        "state": "state_0005",
+        "route": "/checkout/review",
+        "canonical_state": "CO-S005",
+        "url": "/checkout/review",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"review-edit-quantity-prod-desk-lamp\"]",
+          "data_testid": "review-edit-quantity-prod-desk-lamp",
+          "text": "Edit",
+          "accessible_name": "Edit Desk lamp quantity",
+          "button_type": "button",
+          "tag_name": "button"
+        }
+      },
+      "seeded_destination": {
+        "state": "state_0005",
+        "route": "/checkout/review",
+        "canonical_state": "CO-S005",
+        "url": "/checkout/review",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"review-edit-quantity-prod-desk-lamp\"]",
+          "data_testid": "review-edit-quantity-prod-desk-lamp",
+          "text": "Edit",
+          "accessible_name": "Edit Desk lamp quantity",
+          "button_type": "button",
+          "tag_name": "button"
+        }
+      },
+      "inventory_membership": "remaining"
+    },
+    {
+      "case_id": "co-sem-142",
+      "application": "checkout-flow",
+      "destination_relation": "equivalent",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "state_0003",
+        "seeded_state": "state_0003",
+        "route": "/checkout/payment",
+        "canonical_state": "CO-S004"
+      },
+      "clean_destination": {
+        "state": "state_0004",
+        "route": "/checkout/review",
+        "canonical_state": "CO-S005",
+        "url": "/checkout/review",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"continue-to-review\"]",
+          "data_testid": "continue-to-review",
+          "text": "Continue to review",
+          "accessible_name": "Continue to review",
+          "button_type": "submit",
+          "tag_name": "button"
+        }
+      },
+      "seeded_destination": {
+        "state": "state_0004",
+        "route": "/checkout/review",
+        "canonical_state": "CO-S005",
+        "url": "/checkout/review",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"continue-to-review\"]",
+          "data_testid": "continue-to-review",
+          "text": "Continue to review",
+          "accessible_name": "Continue to review",
+          "button_type": "submit",
+          "tag_name": "button"
+        }
+      },
+      "inventory_membership": "remaining"
+    },
+    {
+      "case_id": "fp-sem-071",
+      "application": "finance-portal",
+      "destination_relation": "equivalent",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "state_0000",
+        "seeded_state": "state_0000",
+        "route": "/transfer/review",
+        "canonical_state": "FP-S004"
+      },
+      "clean_destination": {
+        "state": "state_0001",
+        "route": "/transfer/sent",
+        "canonical_state": "FP-S005",
+        "url": "/transfer/sent",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"pay-button\"]",
+          "text": "Pay 500.50 euros",
+          "accessible_name": "Pay 500.50 euros",
+          "tag_name": "button",
+          "button_type": "button",
+          "data_testid": "pay-button"
+        }
+      },
+      "seeded_destination": {
+        "state": "state_0001",
+        "route": "/transfer/sent",
+        "canonical_state": "FP-S005",
+        "url": "/transfer/sent",
+        "trigger": {
+          "type": "click",
+          "selector": "[data-testid=\"pay-button\"]",
+          "text": "Pay 500.50 euros",
+          "accessible_name": "Pay 500.50 euros",
+          "tag_name": "button",
+          "button_type": "button",
+          "data_testid": "pay-button"
+        }
+      },
+      "inventory_membership": "remaining"
+    },
+    {
+      "case_id": "fp-sem-072",
+      "application": "finance-portal",
+      "destination_relation": "equivalent",
+      "strategy": "paired_transition_invariants",
+      "source": {
+        "clean_state": "state_0000",
+        "seeded_state": "state_0000",
+        "route": "/transactions",
+        "canonical_state": "FP-S002"
+      },
+      "clean_destination": {
+        "state": "state_0001",
+        "route": "/transactions",
+        "canonical_state": "FP-S002",
+        "url": "/transactions?account=everyday",
+        "trigger": {
+          "type": "click",
+          "selector": "#export-panel > button:nth-of-type(1)",
+          "text": "Export as CSV",
+          "accessible_name": "Export as CSV",
+          "tag_name": "button",
+          "button_type": "button"
+        }
+      },
+      "seeded_destination": {
+        "state": "state_0001",
+        "route": "/transactions",
+        "canonical_state": "FP-S002",
+        "url": "/transactions?account=everyday",
+        "trigger": {
+          "type": "click",
+          "selector": "#export-panel > button:nth-of-type(1)",
+          "text": "Export as CSV",
+          "accessible_name": "Export as CSV",
+          "tag_name": "button",
+          "button_type": "button"
+        }
+      },
+      "inventory_membership": "remaining"
+    }
+  ]
+}

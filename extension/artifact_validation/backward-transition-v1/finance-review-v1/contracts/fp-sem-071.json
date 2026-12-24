@@ -1,0 +1,92 @@
+{
+  "schema_version": "artifact-isolation-contract-v1",
+  "case_id": "fp-sem-071",
+  "application": "finance-portal",
+  "profile": "finance-portal-fp-sem-071",
+  "effects": [
+    {
+      "seed_id": "fp-sem-071",
+      "subject_id": "finance.page.transferSent",
+      "property": "instantTitle",
+      "value": "Standard transfer sent"
+    }
+  ],
+  "mutation_targets": [
+    "finance-document"
+  ],
+  "states": [
+    {
+      "label": "transfer-review-instant",
+      "clean_state": "state_0000",
+      "seeded_state": "state_0000",
+      "expected_route": "/transfer/review",
+      "expected_canonical_state": "FP-S004",
+      "dom_differences": [],
+      "ax_replacements": []
+    },
+    {
+      "label": "transfer-sent",
+      "clean_state": "state_0001",
+      "seeded_state": "state_0001",
+      "expected_route": "/transfer/sent",
+      "expected_canonical_state": "FP-S005",
+      "dom_differences": [
+        {
+          "path": "testid:finance-document>head[0]>title[0]>#text[0]",
+          "kind": "text",
+          "field": "value",
+          "clean": "Instant transfer sent | Fennick Bank",
+          "seeded": "Standard transfer sent | Fennick Bank"
+        }
+      ],
+      "ax_replacements": []
+    }
+  ],
+  "transition": {
+    "source_clean_state": "state_0000",
+    "source_seeded_state": "state_0000",
+    "clean": {
+      "destination_state": "state_0001",
+      "expected_route": "/transfer/sent",
+      "expected_canonical_state": "FP-S005",
+      "expected_url": "/transfer/sent",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"pay-button\"]",
+        "text": "Pay 500.50 euros",
+        "accessible_name": "Pay 500.50 euros",
+        "tag_name": "button",
+        "button_type": "button",
+        "data_testid": "pay-button"
+      }
+    },
+    "seeded": {
+      "destination_state": "state_0001",
+      "expected_route": "/transfer/sent",
+      "expected_canonical_state": "FP-S005",
+      "expected_url": "/transfer/sent",
+      "trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"pay-button\"]",
+        "text": "Pay 500.50 euros",
+        "accessible_name": "Pay 500.50 euros",
+        "tag_name": "button",
+        "button_type": "button",
+        "data_testid": "pay-button"
+      }
+    },
+    "destinations_equivalent": true,
+    "destination_comparison_label": "transfer-sent"
+  },
+  "draft_review": {
+    "status": "review-pending",
+    "capture_status": "not-acquired",
+    "version": "finance-review-v1",
+    "historical_contract": null,
+    "formal_approval_created": false,
+    "expected_changes_derived_before_new_seeded_comparison": true,
+    "manual_decisions": [
+      "Require identical source and the actual incoming click; allow only the declared destination text change."
+    ]
+  }
+}

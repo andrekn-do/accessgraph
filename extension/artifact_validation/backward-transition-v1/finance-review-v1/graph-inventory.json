@@ -1,0 +1,141 @@
+{
+  "schema_version": "artifact-contract-inventory-v1",
+  "description": "Thirteen retained cases and three pending Finance pairs. Controls are not cases.",
+  "summary": {
+    "case_count": 16,
+    "by_graph_dependency": {
+      "graph-dependent": 8,
+      "state-local": 8
+    }
+  },
+  "cases": [
+    {
+      "case_id": "tm-sem-005",
+      "application": "task-manager",
+      "candidate_type": "heading-not-descriptive",
+      "graph_dependency": "state-local",
+      "contract": "../contracts/tm-sem-005.json",
+      "status": "review-pending-not-acquired"
+    },
+    {
+      "case_id": "tm-sem-006",
+      "application": "task-manager",
+      "candidate_type": "page-title-not-descriptive",
+      "graph_dependency": "state-local",
+      "contract": "../contracts/tm-sem-006.json",
+      "status": "review-pending-not-acquired"
+    },
+    {
+      "case_id": "tm-sem-010",
+      "application": "task-manager",
+      "candidate_type": "image-alt-not-descriptive",
+      "graph_dependency": "state-local",
+      "contract": "../contracts/tm-sem-010.json",
+      "status": "review-pending-not-acquired"
+    },
+    {
+      "case_id": "tm-sem-015",
+      "application": "task-manager",
+      "candidate_type": "button-label-mismatch",
+      "graph_dependency": "graph-dependent",
+      "contract": "../contracts/tm-sem-015.json",
+      "status": "review-pending-not-acquired"
+    },
+    {
+      "case_id": "tm-sem-115",
+      "application": "task-manager",
+      "candidate_type": "heading-not-descriptive",
+      "graph_dependency": "graph-dependent",
+      "contract": "../contracts/tm-sem-115.json",
+      "status": "review-pending-not-acquired"
+    },
+    {
+      "case_id": "cp-sem-066",
+      "application": "course-portal",
+      "candidate_type": "button-label-mismatch",
+      "graph_dependency": "graph-dependent",
+      "contract": "../contracts/cp-sem-066.json",
+      "status": "review-pending-not-acquired"
+    },
+    {
+      "case_id": "cp-sem-074",
+      "application": "course-portal",
+      "candidate_type": "heading-not-descriptive",
+      "graph_dependency": "graph-dependent",
+      "contract": "../contracts/cp-sem-074.json",
+      "status": "review-pending-not-acquired"
+    },
+    {
+      "case_id": "co-sem-074",
+      "application": "checkout-flow",
+      "candidate_type": "table-header-association-mismatch",
+      "graph_dependency": "state-local",
+      "contract": "../checkout-review-v1/contracts/co-sem-074.json",
+      "status": "review-pending-not-acquired"
+    },
+    {
+      "case_id": "co-sem-075",
+      "application": "checkout-flow",
+      "candidate_type": "table-header-association-mismatch",
+      "graph_dependency": "state-local",
+      "contract": "../checkout-review-v1/contracts/co-sem-075.json",
+      "status": "review-pending-not-acquired"
+    },
+    {
+      "case_id": "co-sem-131",
+      "application": "checkout-flow",
+      "candidate_type": "table-header-association-mismatch",
+      "graph_dependency": "state-local",
+      "contract": "../checkout-review-v1/contracts/co-sem-131.json",
+      "status": "review-pending-not-acquired"
+    },
+    {
+      "case_id": "co-sem-132",
+      "application": "checkout-flow",
+      "candidate_type": "table-header-association-mismatch",
+      "graph_dependency": "state-local",
+      "contract": "../checkout-review-v1/contracts/co-sem-132.json",
+      "status": "review-pending-not-acquired"
+    },
+    {
+      "case_id": "co-sem-141",
+      "application": "checkout-flow",
+      "candidate_type": "heading-not-descriptive",
+      "graph_dependency": "graph-dependent",
+      "contract": "../checkout-review-v1/contracts/co-sem-141.json",
+      "status": "review-pending-not-acquired"
+    },
+    {
+      "case_id": "co-sem-142",
+      "application": "checkout-flow",
+      "candidate_type": "heading-not-descriptive",
+      "graph_dependency": "graph-dependent",
+      "contract": "../checkout-review-v1/contracts/co-sem-142.json",
+      "status": "review-pending-not-acquired"
+    },
+    {
+      "case_id": "fp-sem-016",
+      "application": "finance-portal",
+      "candidate_type": "page-title-not-descriptive",
+      "graph_dependency": "state-local",
+      "contract": "contracts/fp-sem-016.json",
+      "status": "review-pending-not-acquired"
+    },
+    {
+      "case_id": "fp-sem-071",
+      "application": "finance-portal",
+      "candidate_type": "page-title-not-descriptive",
+      "graph_dependency": "graph-dependent",
+      "contract": "contracts/fp-sem-071.json",
+      "status": "review-pending-not-acquired"
+    },
+    {
+      "case_id": "fp-sem-072",
+      "application": "finance-portal",
+      "candidate_type": "heading-not-descriptive",
+      "graph_dependency": "graph-dependent",
+      "contract": "contracts/fp-sem-072.json",
+      "status": "review-pending-not-acquired"
+    }
+  ]
+}

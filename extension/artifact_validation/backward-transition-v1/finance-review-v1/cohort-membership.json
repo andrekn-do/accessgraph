@@ -1,0 +1,21 @@
+{
+  "schema_version": "backward-transition-cohort-membership-v1",
+  "case_ids": [
+    "tm-sem-005",
+    "tm-sem-006",
+    "tm-sem-010",
+    "tm-sem-015",
+    "tm-sem-115",
+    "cp-sem-066",
+    "cp-sem-074",
+    "co-sem-074",
+    "co-sem-075",
+    "co-sem-131",
+    "co-sem-132",
+    "co-sem-141",
+    "co-sem-142",
+    "fp-sem-016",
+    "fp-sem-071",
+    "fp-sem-072"
+  ]
+}
