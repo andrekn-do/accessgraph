@@ -1,0 +1,262 @@
+{
+  "schema_version": "artifact-isolation-batch-report-v1",
+  "case_count": 16,
+  "status_counts": {
+    "PASS": 16,
+    "FAIL": 0,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "cases": {
+    "tm-sem-005": "PASS",
+    "tm-sem-006": "PASS",
+    "tm-sem-010": "PASS",
+    "tm-sem-015": "PASS",
+    "tm-sem-115": "PASS",
+    "cp-sem-066": "PASS",
+    "cp-sem-074": "PASS",
+    "co-sem-074": "PASS",
+    "co-sem-075": "PASS",
+    "co-sem-131": "PASS",
+    "co-sem-132": "PASS",
+    "co-sem-141": "PASS",
+    "co-sem-142": "PASS",
+    "fp-sem-016": "PASS",
+    "fp-sem-071": "PASS",
+    "fp-sem-072": "PASS"
+  },
+  "graph_references": {},
+  "destination_graph_references": {
+    "cp-sem-066": {
+      "clean": {
+        "reference_id": "course-cp-sem-066-natural-step2-backward-v1",
+        "run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-backward-transition-v1-finance-review-v1\\references\\course-cp-sem-066-natural-step2-backward-v1",
+        "destination_state": "enroll-natural-step2",
+        "status": "PASS",
+        "source_identity": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "route": "/enroll",
+          "canonical_state": "CP-S010"
+        },
+        "source_invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "dom_facts": [
+            {
+              "path": "testid:enroll-form",
+              "field": "exists",
+              "value": true
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "  - 'heading \"Step 1 of 2: Your details\" [level=2]'",
+              "occurrences": 1
+            },
+            {
+              "fragment": "  - form \"Enrollment details\":",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-backward-transition-v1-finance-review-v1\\references\\course-cp-sem-066-natural-step2-backward-v1\\states\\state_0000\\dom.html",
+            "ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-backward-transition-v1-finance-review-v1\\references\\course-cp-sem-066-natural-step2-backward-v1\\states\\state_0000\\aria_snapshot.json"
+          }
+        },
+        "transition": {
+          "status": "PASS",
+          "errors": [],
+          "source": "state_0000",
+          "destination": "state_0001",
+          "route": "/enroll",
+          "canonical_state": "CP-S010",
+          "url": "http://127.0.0.1:61987/enroll",
+          "trigger": {
+            "type": "click",
+            "selector": "[data-testid=\"enroll-submit\"]",
+            "data_testid": "enroll-submit",
+            "dom_path": "main#main-content>div>form>button",
+            "text": "Save and continue",
+            "accessible_name": "Save and continue",
+            "button_type": "submit",
+            "tag_name": "button"
+          },
+          "graph": "D:\\Thesis\\checkpoint-reviews\\accessgraph-backward-transition-v1-finance-review-v1\\references\\course-cp-sem-066-natural-step2-backward-v1\\graph.json"
+        },
+        "invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0001",
+          "dom_facts": [
+            {
+              "path": "testid:enroll-status>#text[0]",
+              "field": "text",
+              "value": "Details saved."
+            },
+            {
+              "path": "id:enroll-step-heading>#text[0]",
+              "field": "text",
+              "value": "Step 2 of 2: Course choice"
+            },
+            {
+              "path": "testid:enroll-confirm>#text[0]",
+              "field": "text",
+              "value": "Enroll"
+            },
+            {
+              "path": "id:choose-data-analysis",
+              "field": "attribute:checked",
+              "value": null
+            },
+            {
+              "path": "id:choose-visual-design",
+              "field": "attribute:checked",
+              "value": null
+            },
+            {
+              "path": "id:choose-statistics",
+              "field": "attribute:checked",
+              "value": null
+            },
+            {
+              "path": "id:choose-spanish",
+              "field": "attribute:checked",
+              "value": null
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "  - status: Details saved.",
+              "occurrences": 1
+            },
+            {
+              "fragment": "  - 'heading \"Step 2 of 2: Course choice\" [level=2]'",
+              "occurrences": 1
+            },
+            {
+              "fragment": "  - form \"Course choice\":",
+              "occurrences": 1
+            },
+            {
+              "fragment": "    - button \"Enroll\"",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-backward-transition-v1-finance-review-v1\\references\\course-cp-sem-066-natural-step2-backward-v1\\states\\state_0001\\dom.html",
+            "ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-backward-transition-v1-finance-review-v1\\references\\course-cp-sem-066-natural-step2-backward-v1\\states\\state_0001\\aria_snapshot.json"
+          }
+        },
+        "provenance": {
+          "status": "PASS",
+          "errors": [],
+          "capture": "D:\\Thesis\\checkpoint-reviews\\accessgraph-backward-transition-v1-finance-review-v1\\references\\course-cp-sem-066-natural-step2-backward-v1\\reference_capture.json",
+          "run_metadata": "D:\\Thesis\\checkpoint-reviews\\accessgraph-backward-transition-v1-finance-review-v1\\references\\course-cp-sem-066-natural-step2-backward-v1\\run_metadata.json"
+        }
+      },
+      "seeded": {
+        "reference_id": "course-cp-sem-066-initialized-step1-saved-backward-v1",
+        "run": "D:\\Thesis\\checkpoint-reviews\\accessgraph-backward-transition-v1-finance-review-v1\\references\\course-cp-sem-066-initialized-step1-saved-backward-v1",
+        "destination_state": "enroll-initialized-saved-details",
+        "status": "PASS",
+        "source_identity": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "route": "/catalog",
+          "canonical_state": "CP-S001"
+        },
+        "source_invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0000",
+          "dom_facts": [
+            {
+              "path": "testid:route-catalog",
+              "field": "exists",
+              "value": true
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "  - heading \"Course catalogue\" [level=1]",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-backward-transition-v1-finance-review-v1\\references\\course-cp-sem-066-initialized-step1-saved-backward-v1\\states\\state_0000\\dom.html",
+            "ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-backward-transition-v1-finance-review-v1\\references\\course-cp-sem-066-initialized-step1-saved-backward-v1\\states\\state_0000\\aria_snapshot.json"
+          }
+        },
+        "transition": {
+          "status": "PASS",
+          "errors": [],
+          "source": "state_0000",
+          "destination": "state_0001",
+          "route": "/enroll",
+          "canonical_state": "CP-S010",
+          "url": "http://127.0.0.1:61987/enroll",
+          "trigger": {
+            "type": "click",
+            "selector": "nav[aria-label=\"Main\"] a[href=\"/enroll\"]",
+            "dom_path": "div#root>div>header>nav>ul>li:nth-of-type(4)>a",
+            "href": "/enroll",
+            "text": "Enroll",
+            "accessible_name": "Enroll",
+            "tag_name": "a"
+          },
+          "graph": "D:\\Thesis\\checkpoint-reviews\\accessgraph-backward-transition-v1-finance-review-v1\\references\\course-cp-sem-066-initialized-step1-saved-backward-v1\\graph.json"
+        },
+        "invariant": {
+          "status": "PASS",
+          "errors": [],
+          "state_id": "state_0001",
+          "dom_facts": [
+            {
+              "path": "testid:enroll-status>#text[0]",
+              "field": "text",
+              "value": "Details saved."
+            },
+            {
+              "path": "id:enroll-step-heading>#text[0]",
+              "field": "text",
+              "value": "Step 1 of 2: Your details"
+            },
+            {
+              "path": "testid:enroll-form",
+              "field": "exists",
+              "value": true
+            }
+          ],
+          "ax_fragments": [
+            {
+              "fragment": "  - status: Details saved.",
+              "occurrences": 1
+            },
+            {
+              "fragment": "  - 'heading \"Step 1 of 2: Your details\" [level=2]'",
+              "occurrences": 1
+            },
+            {
+              "fragment": "  - form \"Enrollment details\":",
+              "occurrences": 1
+            }
+          ],
+          "artifact_paths": {
+            "dom": "D:\\Thesis\\checkpoint-reviews\\accessgraph-backward-transition-v1-finance-review-v1\\references\\course-cp-sem-066-initialized-step1-saved-backward-v1\\states\\state_0001\\dom.html",
+            "ax": "D:\\Thesis\\checkpoint-reviews\\accessgraph-backward-transition-v1-finance-review-v1\\references\\course-cp-sem-066-initialized-step1-saved-backward-v1\\states\\state_0001\\aria_snapshot.json"
+          }
+        },
+        "provenance": {
+          "status": "PASS",
+          "errors": [],
+          "capture": "D:\\Thesis\\checkpoint-reviews\\accessgraph-backward-transition-v1-finance-review-v1\\references\\course-cp-sem-066-initialized-step1-saved-backward-v1\\reference_capture.json",
+          "run_metadata": "D:\\Thesis\\checkpoint-reviews\\accessgraph-backward-transition-v1-finance-review-v1\\references\\course-cp-sem-066-initialized-step1-saved-backward-v1\\run_metadata.json"
+        }
+      }
+    }
+  }
+}

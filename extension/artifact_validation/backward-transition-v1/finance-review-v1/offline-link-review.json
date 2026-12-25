@@ -1,0 +1,85 @@
+{
+  "freeze_hash": "1965a8866334e91cd2f2561e7f91cea5bb98635f7fd5a4c1a0732a83b0305a88",
+  "paid_calls": 0,
+  "model_judgments": 0,
+  "links": [
+    {
+      "case_id": "fp-sem-016",
+      "side": "seeded",
+      "status": "recovered_to_candidate",
+      "candidate_id": "cand_2351ef0f5489",
+      "state": "state_0000",
+      "scope": "state",
+      "selector": "document.title",
+      "type": "page-title-not-descriptive",
+      "context": "isolated_state",
+      "image": "states/state_0000/screenshot.png",
+      "prompt_digest": "f733e2c9f7f68b9609ba8f41a6eccd90b3906d5ceefd4d1b632ea74bdebbd555"
+    },
+    {
+      "case_id": "fp-sem-016~clean",
+      "side": "clean",
+      "status": "linked",
+      "candidate_id": "cand_57c1eea744ab",
+      "state": "state_0000",
+      "scope": "state",
+      "selector": "document.title",
+      "type": "page-title-not-descriptive",
+      "context": "isolated_state",
+      "image": "states/state_0000/screenshot.png",
+      "prompt_digest": "c76a2a7bbd85591f9bf887dd4a2dc2c3398df013caf0e700d104f39559479eda"
+    },
+    {
+      "case_id": "fp-sem-071",
+      "side": "seeded",
+      "status": "recovered_to_candidate",
+      "candidate_id": "cand_0936f52964dd",
+      "state": "state_0001",
+      "scope": "incoming",
+      "selector": "document.title",
+      "type": "page-title-not-descriptive",
+      "context": "history_context",
+      "image": "states/state_0001/screenshot.png",
+      "prompt_digest": "a5685fbdde372b450951c4d90dc29e4cddc5eff19bafedef61fb6b3bae8f3132"
+    },
+    {
+      "case_id": "fp-sem-071~clean",
+      "side": "clean",
+      "status": "linked",
+      "candidate_id": "cand_c9b5211f26c6",
+      "state": "state_0001",
+      "scope": "incoming",
+      "selector": "document.title",
+      "type": "page-title-not-descriptive",
+      "context": "history_context",
+      "image": "states/state_0001/screenshot.png",
+      "prompt_digest": "ced6051115b428f5606b0b52584a4251244147cdd55c4b970fbdef6c3e8b3515"
+    },
+    {
+      "case_id": "fp-sem-072",
+      "side": "seeded",
+      "status": "recovered_to_candidate",
+      "candidate_id": "cand_972d5f62adab",
+      "state": "state_0001",
+      "scope": "incoming",
+      "selector": "h2#export-configuration-heading",
+      "type": "heading-not-descriptive",
+      "context": "history_context",
+      "image": "states/state_0001/screenshot.png",
+      "prompt_digest": "c6421170a641dcc711218e2d2c67cf9dc772d0933e731771683853f5e6affa29"
+    },
+    {
+      "case_id": "fp-sem-072~clean",
+      "side": "clean",
+      "status": "linked",
+      "candidate_id": "cand_7c48fc9d8d4b",
+      "state": "state_0001",
+      "scope": "incoming",
+      "selector": "h2#export-configuration-heading",
+      "type": "heading-not-descriptive",
+      "context": "history_context",
+      "image": "states/state_0001/screenshot.png",
+      "prompt_digest": "0d593e48c8f446cf1e57cf189ec28260386127b6a61c969aa4a0be74c5235956"
+    }
+  ]
+}

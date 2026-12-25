@@ -1,0 +1,19 @@
+[
+  {
+    "from": "state_0000",
+    "to": "state_0001",
+    "action": {
+      "type": "focused_script_step",
+      "text": "Export as CSV",
+      "primary_trigger": {
+        "type": "click",
+        "selector": "#export-panel > button:nth-of-type(1)",
+        "dom_path": "div#export-panel>button:nth-of-type(1)",
+        "text": "Export as CSV",
+        "accessible_name": "Export as CSV",
+        "button_type": "button",
+        "tag_name": "button"
+      }
+    }
+  }
+]

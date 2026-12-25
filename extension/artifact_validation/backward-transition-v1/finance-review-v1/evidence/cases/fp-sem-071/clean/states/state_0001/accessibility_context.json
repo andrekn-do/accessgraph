@@ -1,0 +1,2475 @@
+{
+  "schema_version": "1",
+  "state_id": "state_0001",
+  "state_context": {
+    "depth": 1,
+    "parent_state": "state_0000",
+    "action_from_parent": {
+      "type": "focused_script_step",
+      "text": "Pay 500.50 euros"
+    }
+  },
+  "page": {
+    "url": "http://127.0.0.1:57949/transfer/sent",
+    "title": "Instant transfer sent | Fennick Bank",
+    "document_lang": "en",
+    "html_lang": "en",
+    "body_lang": null,
+    "page_lang": "en",
+    "body_text_sample": "Skip to main content Fennick Bank Accounts Transactions Transfer Statements Profile Help Transfer sent 500.00 euros sent to Jordan Weber. Reference number FB-2026-000481 Back to accounts overview Fennick Bank is a fictional bank used for accessibility research.",
+    "body_text_length": 261,
+    "text_without_own_lang": "Skip to main content Fennick Bank Accounts Transactions Transfer Statements Profile Help Transfer sent 500.00 euros sent to Jordan Weber . Reference number FB-2026-000481 Back to accounts overview Fennick Bank is a fictional bank used for accessibility research. Main Transfer",
+    "error_texts": [],
+    "hidden_error_texts": []
+  },
+  "referenced_elements": [],
+  "images": [],
+  "hidden_images": [],
+  "lookalike_text": [],
+  "hidden_focusable_links": [],
+  "videos": [],
+  "links": [
+    {
+      "element_id": "e_082ff6a6",
+      "kind": "link",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/a[1]",
+      "text": "Skip to main content",
+      "accessible_name": "Skip to main content",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": -9999,
+        "y": 15,
+        "width": 146.63,
+        "height": 24
+      },
+      "computed_style": {
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "header",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_c3cd39c9",
+          "tag": "header",
+          "role": "",
+          "accessible_name": "Skip to main content Fennick Bank Accounts Transactions Transfer Statements Profile Help",
+          "selector": "header:nth-of-type(1)"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "Fennick Bank",
+        "parent_text": "Skip to main contentFennick BankAccountsTransactionsTransferStatementsProfileHelp",
+        "section_heading": ""
+      },
+      "raw_html": "<a class=\"skip-link\" href=\"#main-content\">Skip to main content</a>",
+      "href": "#main-content",
+      "target": null,
+      "browser_role": "link",
+      "accessible_name_source": "approximation (same as browser)"
+    },
+    {
+      "element_id": "e_65fb3630",
+      "kind": "link",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/p[1]/a[1]",
+      "text": "Fennick Bank",
+      "accessible_name": "Fennick Bank",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 24,
+        "y": 13,
+        "width": 124.28,
+        "height": 27
+      },
+      "computed_style": {
+        "display": "inline",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "20px",
+        "font_weight": "700"
+      },
+      "structure": {
+        "parent_tag": "p",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_c3cd39c9",
+          "tag": "header",
+          "role": "",
+          "accessible_name": "Skip to main content Fennick Bank Accounts Transactions Transfer Statements Profile Help",
+          "selector": "header:nth-of-type(1)"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "",
+        "parent_text": "Fennick Bank",
+        "section_heading": "",
+        "programmatic_context": {
+          "kind": "p",
+          "text": "Fennick Bank",
+          "table_headers": [],
+          "described_by": ""
+        }
+      },
+      "raw_html": "<a data-testid=\"brand-link\" href=\"/accounts\">Fennick Bank</a>",
+      "href": "/accounts",
+      "target": null,
+      "browser_role": "link",
+      "accessible_name_source": "approximation (same as browser)"
+    },
+    {
+      "element_id": "e_4893a17f",
+      "kind": "link",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[1]/a[1]",
+      "text": "Accounts",
+      "accessible_name": "Accounts",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 172.28,
+        "y": 16,
+        "width": 64.8,
+        "height": 21
+      },
+      "computed_style": {
+        "display": "inline",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "li",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_d29d395f",
+          "tag": "nav",
+          "role": "",
+          "accessible_name": "Main",
+          "selector": "nav:nth-of-type(1)"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "",
+        "parent_text": "Accounts",
+        "section_heading": "",
+        "programmatic_context": {
+          "kind": "li",
+          "text": "Accounts",
+          "table_headers": [],
+          "described_by": ""
+        }
+      },
+      "raw_html": "<a data-testid=\"nav-accounts\" href=\"/accounts\">Accounts</a>",
+      "href": "/accounts",
+      "target": null,
+      "browser_role": "link",
+      "accessible_name_source": "approximation (same as browser)"
+    },
+    {
+      "element_id": "e_ad67ff23",
+      "kind": "link",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[2]/a[1]",
+      "text": "Transactions",
+      "accessible_name": "Transactions",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 253.08,
+        "y": 16,
+        "width": 86.59,
+        "height": 21
+      },
+      "computed_style": {
+        "display": "inline",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "li",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_d29d395f",
+          "tag": "nav",
+          "role": "",
+          "accessible_name": "Main",
+          "selector": "nav:nth-of-type(1)"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "",
+        "parent_text": "Transactions",
+        "section_heading": "",
+        "programmatic_context": {
+          "kind": "li",
+          "text": "Transactions",
+          "table_headers": [],
+          "described_by": ""
+        }
+      },
+      "raw_html": "<a data-testid=\"nav-transactions\" href=\"/transactions?account=everyday\">Transactions</a>",
+      "href": "/transactions?account=everyday",
+      "target": null,
+      "browser_role": "link",
+      "accessible_name_source": "approximation (same as browser)"
+    },
+    {
+      "element_id": "e_c7adc0fe",
+      "kind": "link",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[3]/a[1]",
+      "text": "Transfer",
+      "accessible_name": "Transfer",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 355.67,
+        "y": 16,
+        "width": 61.03,
+        "height": 21
+      },
+      "computed_style": {
+        "display": "inline",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "700"
+      },
+      "structure": {
+        "parent_tag": "li",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_d29d395f",
+          "tag": "nav",
+          "role": "",
+          "accessible_name": "Main",
+          "selector": "nav:nth-of-type(1)"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "",
+        "parent_text": "Transfer",
+        "section_heading": "",
+        "programmatic_context": {
+          "kind": "li",
+          "text": "Transfer",
+          "table_headers": [],
+          "described_by": ""
+        }
+      },
+      "raw_html": "<a aria-current=\"page\" data-testid=\"nav-transfer\" href=\"/transfer\">Transfer</a>",
+      "href": "/transfer",
+      "target": null,
+      "browser_role": "link",
+      "accessible_name_source": "approximation (same as browser)"
+    },
+    {
+      "element_id": "e_60d3f6b2",
+      "kind": "link",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[4]/a[1]",
+      "text": "Statements",
+      "accessible_name": "Statements",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 432.7,
+        "y": 16,
+        "width": 78.75,
+        "height": 21
+      },
+      "computed_style": {
+        "display": "inline",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "li",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_d29d395f",
+          "tag": "nav",
+          "role": "",
+          "accessible_name": "Main",
+          "selector": "nav:nth-of-type(1)"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "",
+        "parent_text": "Statements",
+        "section_heading": "",
+        "programmatic_context": {
+          "kind": "li",
+          "text": "Statements",
+          "table_headers": [],
+          "described_by": ""
+        }
+      },
+      "raw_html": "<a data-testid=\"nav-statements\" href=\"/statements\">Statements</a>",
+      "href": "/statements",
+      "target": null,
+      "browser_role": "link",
+      "accessible_name_source": "approximation (same as browser)"
+    },
+    {
+      "element_id": "e_73ba4598",
+      "kind": "link",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[5]/a[1]",
+      "text": "Profile",
+      "accessible_name": "Profile",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 527.45,
+        "y": 16,
+        "width": 45.03,
+        "height": 21
+      },
+      "computed_style": {
+        "display": "inline",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "li",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_d29d395f",
+          "tag": "nav",
+          "role": "",
+          "accessible_name": "Main",
+          "selector": "nav:nth-of-type(1)"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "",
+        "parent_text": "Profile",
+        "section_heading": "",
+        "programmatic_context": {
+          "kind": "li",
+          "text": "Profile",
+          "table_headers": [],
+          "described_by": ""
+        }
+      },
+      "raw_html": "<a data-testid=\"nav-profile\" href=\"/profile\">Profile</a>",
+      "href": "/profile",
+      "target": null,
+      "browser_role": "link",
+      "accessible_name_source": "approximation (same as browser)"
+    },
+    {
+      "element_id": "e_28175ffd",
+      "kind": "link",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[6]/a[1]",
+      "text": "Help",
+      "accessible_name": "Help",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 588.48,
+        "y": 16,
+        "width": 33.02,
+        "height": 21
+      },
+      "computed_style": {
+        "display": "inline",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "li",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_d29d395f",
+          "tag": "nav",
+          "role": "",
+          "accessible_name": "Main",
+          "selector": "nav:nth-of-type(1)"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "",
+        "parent_text": "Help",
+        "section_heading": "",
+        "programmatic_context": {
+          "kind": "li",
+          "text": "Help",
+          "table_headers": [],
+          "described_by": ""
+        }
+      },
+      "raw_html": "<a data-testid=\"nav-help\" href=\"/help\">Help</a>",
+      "href": "/help",
+      "target": null,
+      "browser_role": "link",
+      "accessible_name_source": "approximation (same as browser)"
+    },
+    {
+      "element_id": "e_3b7fac35",
+      "kind": "link",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[1]/p[1]/a[1]",
+      "text": "Back to accounts overview",
+      "accessible_name": "Back to accounts overview",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 160,
+        "y": 315.88,
+        "width": 185.66,
+        "height": 21
+      },
+      "computed_style": {
+        "display": "inline",
+        "visibility": "visible",
+        "color": "rgb(8, 69, 58)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "p",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_3159ee70",
+          "tag": "main",
+          "role": "",
+          "accessible_name": "Transfer",
+          "selector": "main#main-content"
+        },
+        "nearest_heading": {
+          "element_id": "e_65b1b783",
+          "tag": "h1",
+          "text": "Transfer sent",
+          "selector": "h1:nth-of-type(1)"
+        },
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "",
+        "parent_text": "Back to accounts overview",
+        "section_heading": "Transfer sent",
+        "programmatic_context": {
+          "kind": "p",
+          "text": "Back to accounts overview",
+          "table_headers": [],
+          "described_by": ""
+        }
+      },
+      "raw_html": "<a data-testid=\"back-to-accounts\" href=\"/accounts\">Back to accounts overview</a>",
+      "href": "/accounts",
+      "target": null,
+      "browser_role": "link",
+      "accessible_name_source": "approximation (same as browser)"
+    }
+  ],
+  "buttons": [],
+  "forms": [],
+  "form_controls": [],
+  "headings": [
+    {
+      "element_id": "e_65b1b783",
+      "kind": "heading",
+      "tag": "h1",
+      "role": null,
+      "selector": "h1:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[1]/h1[1]",
+      "text": "Transfer sent",
+      "accessible_name": "Transfer sent",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 160,
+        "y": 99.44,
+        "width": 960,
+        "height": 48
+      },
+      "computed_style": {
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(27, 36, 48)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "32px",
+        "font_weight": "700"
+      },
+      "structure": {
+        "parent_tag": "div",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_3159ee70",
+          "tag": "main",
+          "role": "",
+          "accessible_name": "Transfer",
+          "selector": "main#main-content"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "500.00 euros sent to Jordan Weber.Reference number FB-2026-000481",
+        "parent_text": "Transfer sent500.00 euros sent to Jordan Weber.Reference number FB-2026-000481Back to accounts overview",
+        "section_heading": "Transfer sent"
+      },
+      "raw_html": "<h1 tabindex=\"-1\">Transfer sent</h1>",
+      "level": 1,
+      "heading_scope": {
+        "schema_version": "heading_scope_v1",
+        "strategy": "within_nearest_scope_root_until_next_same_or_higher_heading",
+        "text_excerpt": "500.00 euros sent to Jordan Weber. Reference number FB-2026-000481 Back to accounts overview Back to accounts overview",
+        "truncated": false,
+        "content_counts": {
+          "paragraphs": 3,
+          "list_items": 0,
+          "buttons": 0,
+          "links": 1,
+          "form_controls": 0,
+          "labels": 0,
+          "legends": 0,
+          "figcaptions": 0,
+          "blockquotes": 0,
+          "cards": 0,
+          "other_text_blocks": 0,
+          "sampled_items": 4,
+          "omitted_items": 0
+        },
+        "sampled_items": [
+          {
+            "kind": "paragraph",
+            "element_id": "e_cfe4b74e",
+            "tag": "p",
+            "role": null,
+            "selector": "p:nth-of-type(1)",
+            "text": "500.00 euros sent to Jordan Weber."
+          },
+          {
+            "kind": "paragraph",
+            "element_id": "e_a08d7d3d",
+            "tag": "p",
+            "role": null,
+            "selector": "p:nth-of-type(2)",
+            "text": "Reference number FB-2026-000481"
+          },
+          {
+            "kind": "paragraph",
+            "element_id": "e_ce653d01",
+            "tag": "p",
+            "role": null,
+            "selector": "p:nth-of-type(1)",
+            "text": "Back to accounts overview"
+          },
+          {
+            "kind": "link",
+            "element_id": "e_3b7fac35",
+            "tag": "a",
+            "role": null,
+            "selector": "a:nth-of-type(1)",
+            "text": "Back to accounts overview"
+          }
+        ]
+      },
+      "browser_role": "heading",
+      "accessible_name_source": "approximation (same as browser)"
+    }
+  ],
+  "landmarks": [
+    {
+      "element_id": "e_c3cd39c9",
+      "kind": "landmark",
+      "tag": "header",
+      "role": null,
+      "selector": "header:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]",
+      "text": "Skip to main content Fennick Bank Accounts Transactions Transfer Statements Profile Help",
+      "accessible_name": "Skip to main content Fennick Bank Accounts Transactions Transfer Statements Profile Help",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 54
+      },
+      "computed_style": {
+        "display": "flex",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgb(11, 92, 74)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "div",
+        "parent_role": null,
+        "nearest_landmark": {},
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "Transfer sent500.00 euros sent to Jordan Weber.Reference number FB-2026-000481Back to accounts overview",
+        "parent_text": "Skip to main contentFennick BankAccountsTransactionsTransferStatementsProfileHelpTransfer sent500.00 euros sent to Jordan Weber.Reference number FB-2026-000481Back to accounts overviewFennick Bank is a fictional bank used for accessibility research.",
+        "section_heading": ""
+      },
+      "raw_html": "<header class=\"app-header\"><a class=\"skip-link\" href=\"#main-content\">Skip to main content</a><p class=\"brand\"><a data-testid=\"brand-link\" href=\"/accounts\">Fennick Bank</a></p><nav aria-label=\"Main\" data-testid=\"primary-navigation\"><ul class=\"nav-list\"><li><a data-testid=\"nav-accounts\" href=\"/accounts\">Accounts</a></li><li><a data-testid=\"nav-transactions\" href=\"/transactions?account=everyday\">Transactions</a></li><li><a aria-current=\"page\" data-testid=\"nav-transfer\" href=\"/transfer\">Transfer</a>",
+      "text_sample": "Skip to main content Fennick Bank Accounts Transactions Transfer Statements Profile Help",
+      "browser_role": "banner",
+      "accessible_name_source": "approximation"
+    },
+    {
+      "element_id": "e_d29d395f",
+      "kind": "landmark",
+      "tag": "nav",
+      "role": null,
+      "selector": "nav:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]",
+      "text": "Accounts Transactions Transfer Statements Profile Help",
+      "accessible_name": "Main",
+      "aria_label": "Main",
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 172.28,
+        "y": 15,
+        "width": 449.22,
+        "height": 24
+      },
+      "computed_style": {
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "header",
+        "parent_role": null,
+        "nearest_landmark": {},
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "Fennick Bank",
+        "parent_text": "Skip to main contentFennick BankAccountsTransactionsTransferStatementsProfileHelp",
+        "section_heading": ""
+      },
+      "raw_html": "<nav aria-label=\"Main\" data-testid=\"primary-navigation\"><ul class=\"nav-list\"><li><a data-testid=\"nav-accounts\" href=\"/accounts\">Accounts</a></li><li><a data-testid=\"nav-transactions\" href=\"/transactions?account=everyday\">Transactions</a></li><li><a aria-current=\"page\" data-testid=\"nav-transfer\" href=\"/transfer\">Transfer</a></li><li><a data-testid=\"nav-statements\" href=\"/statements\">Statements</a></li><li><a data-testid=\"nav-profile\" href=\"/profile\">Profile</a></li><li><a data-testid=\"nav-help\" h",
+      "text_sample": "Accounts Transactions Transfer Statements Profile Help",
+      "browser_role": "navigation",
+      "accessible_name_source": "approximation (same as browser)"
+    },
+    {
+      "element_id": "e_3159ee70",
+      "kind": "landmark",
+      "tag": "main",
+      "role": null,
+      "selector": "main#main-content",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]",
+      "text": "Transfer sent 500.00 euros sent to Jordan Weber. Reference number FB-2026-000481 Back to accounts overview",
+      "accessible_name": "Transfer",
+      "aria_label": "Transfer",
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 136,
+        "y": 54,
+        "width": 1008,
+        "height": 324.88
+      },
+      "computed_style": {
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(27, 36, 48)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "div",
+        "parent_role": null,
+        "nearest_landmark": {},
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "Skip to main contentFennick BankAccountsTransactionsTransferStatementsProfileHelp Fennick Bank is a fictional bank used for accessibility research.",
+        "parent_text": "Skip to main contentFennick BankAccountsTransactionsTransferStatementsProfileHelpTransfer sent500.00 euros sent to Jordan Weber.Reference number FB-2026-000481Back to accounts overviewFennick Bank is a fictional bank used for accessibility research.",
+        "section_heading": "Transfer sent"
+      },
+      "raw_html": "<main id=\"main-content\" aria-label=\"Transfer\" data-testid=\"app-main\"><div data-testid=\"route-transfer-sent\"><div class=\"page transfer-sent-page\"><h1 tabindex=\"-1\">Transfer sent</h1><div class=\"success-panel\" data-testid=\"transfer-sent-panel\"><p data-testid=\"sent-message\">500.00 euros sent to Jordan Weber.</p><p>Reference number <strong data-testid=\"sent-reference\">FB-2026-000481</strong></p></div><p><a data-testid=\"back-to-accounts\" href=\"/accounts\">Back to accounts overview</a></p></div></div><",
+      "text_sample": "Transfer sent 500.00 euros sent to Jordan Weber. Reference number FB-2026-000481 Back to accounts overview",
+      "browser_role": "main",
+      "accessible_name_source": "approximation (same as browser)"
+    },
+    {
+      "element_id": "e_2cc01ad6",
+      "kind": "landmark",
+      "tag": "footer",
+      "role": null,
+      "selector": "footer:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/footer[1]",
+      "text": "Fennick Bank is a fictional bank used for accessibility research.",
+      "accessible_name": "Fennick Bank is a fictional bank used for accessibility research.",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 0,
+        "y": 378.88,
+        "width": 1280,
+        "height": 88
+      },
+      "computed_style": {
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(74, 85, 99)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "div",
+        "parent_role": null,
+        "nearest_landmark": {},
+        "nearest_heading": {
+          "element_id": "e_65b1b783",
+          "tag": "h1",
+          "text": "Transfer sent",
+          "selector": "h1:nth-of-type(1)"
+        },
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "Transfer sent500.00 euros sent to Jordan Weber.Reference number FB-2026-000481Back to accounts overview",
+        "parent_text": "Skip to main contentFennick BankAccountsTransactionsTransferStatementsProfileHelpTransfer sent500.00 euros sent to Jordan Weber.Reference number FB-2026-000481Back to accounts overviewFennick Bank is a fictional bank used for accessibility research.",
+        "section_heading": "Transfer sent"
+      },
+      "raw_html": "<footer class=\"app-footer\"><p>Fennick Bank is a fictional bank used for accessibility research.</p></footer>",
+      "text_sample": "Fennick Bank is a fictional bank used for accessibility research.",
+      "browser_role": "contentinfo",
+      "accessible_name_source": "approximation"
+    }
+  ],
+  "tables": [],
+  "language_samples": [
+    {
+      "element_id": "e_f47e61f8",
+      "kind": "language_sample",
+      "tag": "p",
+      "role": null,
+      "selector": "p:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/p[1]",
+      "text": "Fennick Bank",
+      "accessible_name": "Fennick Bank",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 24,
+        "y": 12,
+        "width": 124.28,
+        "height": 30
+      },
+      "computed_style": {
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "20px",
+        "font_weight": "700"
+      },
+      "structure": {
+        "parent_tag": "header",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_c3cd39c9",
+          "tag": "header",
+          "role": "",
+          "accessible_name": "Skip to main content Fennick Bank Accounts Transactions Transfer Statements Profile Help",
+          "selector": "header:nth-of-type(1)"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "Skip to main content AccountsTransactionsTransferStatementsProfileHelp",
+        "parent_text": "Skip to main contentFennick BankAccountsTransactionsTransferStatementsProfileHelp",
+        "section_heading": ""
+      },
+      "raw_html": "<p class=\"brand\"><a data-testid=\"brand-link\" href=\"/accounts\">Fennick Bank</a></p>",
+      "language_text": "Fennick Bank",
+      "word_count": 2,
+      "root_lang": "en",
+      "body_lang": "",
+      "page_lang": "en",
+      "local_lang": "",
+      "ancestor_lang": "",
+      "effective_lang": "en"
+    },
+    {
+      "element_id": "e_65b1b783",
+      "kind": "language_sample",
+      "tag": "h1",
+      "role": null,
+      "selector": "h1:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[1]/h1[1]",
+      "text": "Transfer sent",
+      "accessible_name": "Transfer sent",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 160,
+        "y": 99.44,
+        "width": 960,
+        "height": 48
+      },
+      "computed_style": {
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(27, 36, 48)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "32px",
+        "font_weight": "700"
+      },
+      "structure": {
+        "parent_tag": "div",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_3159ee70",
+          "tag": "main",
+          "role": "",
+          "accessible_name": "Transfer",
+          "selector": "main#main-content"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "500.00 euros sent to Jordan Weber.Reference number FB-2026-000481",
+        "parent_text": "Transfer sent500.00 euros sent to Jordan Weber.Reference number FB-2026-000481Back to accounts overview",
+        "section_heading": "Transfer sent"
+      },
+      "raw_html": "<h1 tabindex=\"-1\">Transfer sent</h1>",
+      "language_text": "Transfer sent",
+      "word_count": 2,
+      "root_lang": "en",
+      "body_lang": "",
+      "page_lang": "en",
+      "local_lang": "",
+      "ancestor_lang": "",
+      "effective_lang": "en"
+    },
+    {
+      "element_id": "e_cfe4b74e",
+      "kind": "language_sample",
+      "tag": "p",
+      "role": null,
+      "selector": "p:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[1]/div[1]/p[1]",
+      "text": "500.00 euros sent to Jordan Weber.",
+      "accessible_name": "500.00 euros sent to Jordan Weber.",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 186,
+        "y": 201.88,
+        "width": 913,
+        "height": 24
+      },
+      "computed_style": {
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(27, 36, 48)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "div",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_3159ee70",
+          "tag": "main",
+          "role": "",
+          "accessible_name": "Transfer",
+          "selector": "main#main-content"
+        },
+        "nearest_heading": {
+          "element_id": "e_65b1b783",
+          "tag": "h1",
+          "text": "Transfer sent",
+          "selector": "h1:nth-of-type(1)"
+        },
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "Reference number FB-2026-000481",
+        "parent_text": "500.00 euros sent to Jordan Weber.Reference number FB-2026-000481",
+        "section_heading": "Transfer sent"
+      },
+      "raw_html": "<p data-testid=\"sent-message\">500.00 euros sent to Jordan Weber.</p>",
+      "language_text": "500.00 euros sent to Jordan Weber.",
+      "word_count": 6,
+      "root_lang": "en",
+      "body_lang": "",
+      "page_lang": "en",
+      "local_lang": "",
+      "ancestor_lang": "",
+      "effective_lang": "en"
+    },
+    {
+      "element_id": "e_a08d7d3d",
+      "kind": "language_sample",
+      "tag": "p",
+      "role": null,
+      "selector": "p:nth-of-type(2)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[1]/div[1]/p[2]",
+      "text": "Reference number FB-2026-000481",
+      "accessible_name": "Reference number FB-2026-000481",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 186,
+        "y": 241.88,
+        "width": 913,
+        "height": 24
+      },
+      "computed_style": {
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(27, 36, 48)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "div",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_3159ee70",
+          "tag": "main",
+          "role": "",
+          "accessible_name": "Transfer",
+          "selector": "main#main-content"
+        },
+        "nearest_heading": {
+          "element_id": "e_65b1b783",
+          "tag": "h1",
+          "text": "Transfer sent",
+          "selector": "h1:nth-of-type(1)"
+        },
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "500.00 euros sent to Jordan Weber.",
+        "parent_text": "500.00 euros sent to Jordan Weber.Reference number FB-2026-000481",
+        "section_heading": "Transfer sent"
+      },
+      "raw_html": "<p>Reference number <strong data-testid=\"sent-reference\">FB-2026-000481</strong></p>",
+      "language_text": "Reference number FB-2026-000481",
+      "word_count": 3,
+      "root_lang": "en",
+      "body_lang": "",
+      "page_lang": "en",
+      "local_lang": "",
+      "ancestor_lang": "",
+      "effective_lang": "en"
+    },
+    {
+      "element_id": "e_ce653d01",
+      "kind": "language_sample",
+      "tag": "p",
+      "role": null,
+      "selector": "p:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[1]/p[1]",
+      "text": "Back to accounts overview",
+      "accessible_name": "Back to accounts overview",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 160,
+        "y": 314.88,
+        "width": 960,
+        "height": 24
+      },
+      "computed_style": {
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(27, 36, 48)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "div",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_3159ee70",
+          "tag": "main",
+          "role": "",
+          "accessible_name": "Transfer",
+          "selector": "main#main-content"
+        },
+        "nearest_heading": {
+          "element_id": "e_65b1b783",
+          "tag": "h1",
+          "text": "Transfer sent",
+          "selector": "h1:nth-of-type(1)"
+        },
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "500.00 euros sent to Jordan Weber.Reference number FB-2026-000481",
+        "parent_text": "Transfer sent500.00 euros sent to Jordan Weber.Reference number FB-2026-000481Back to accounts overview",
+        "section_heading": "Transfer sent"
+      },
+      "raw_html": "<p><a data-testid=\"back-to-accounts\" href=\"/accounts\">Back to accounts overview</a></p>",
+      "language_text": "Back to accounts overview",
+      "word_count": 4,
+      "root_lang": "en",
+      "body_lang": "",
+      "page_lang": "en",
+      "local_lang": "",
+      "ancestor_lang": "",
+      "effective_lang": "en"
+    },
+    {
+      "element_id": "e_ff4fd015",
+      "kind": "language_sample",
+      "tag": "p",
+      "role": null,
+      "selector": "p:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/footer[1]/p[1]",
+      "text": "Fennick Bank is a fictional bank used for accessibility research.",
+      "accessible_name": "Fennick Bank is a fictional bank used for accessibility research.",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 16,
+        "y": 410.88,
+        "width": 1248,
+        "height": 24
+      },
+      "computed_style": {
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(74, 85, 99)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "footer",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_2cc01ad6",
+          "tag": "footer",
+          "role": "",
+          "accessible_name": "Fennick Bank is a fictional bank used for accessibility research.",
+          "selector": "footer:nth-of-type(1)"
+        },
+        "nearest_heading": {
+          "element_id": "e_65b1b783",
+          "tag": "h1",
+          "text": "Transfer sent",
+          "selector": "h1:nth-of-type(1)"
+        },
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "",
+        "parent_text": "Fennick Bank is a fictional bank used for accessibility research.",
+        "section_heading": "Transfer sent"
+      },
+      "raw_html": "<p>Fennick Bank is a fictional bank used for accessibility research.</p>",
+      "language_text": "Fennick Bank is a fictional bank used for accessibility research.",
+      "word_count": 10,
+      "root_lang": "en",
+      "body_lang": "",
+      "page_lang": "en",
+      "local_lang": "",
+      "ancestor_lang": "",
+      "effective_lang": "en"
+    }
+  ],
+  "visual_cues": [
+    {
+      "element_id": "e_c7adc0fe",
+      "kind": "visual_cue",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[3]/a[1]",
+      "text": "Transfer",
+      "accessible_name": "Transfer",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 355.67,
+        "y": 16,
+        "width": 61.03,
+        "height": 21
+      },
+      "computed_style": {
+        "display": "inline",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "700"
+      },
+      "structure": {
+        "parent_tag": "li",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_d29d395f",
+          "tag": "nav",
+          "role": "",
+          "accessible_name": "Main",
+          "selector": "nav:nth-of-type(1)"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "",
+        "parent_text": "Transfer",
+        "section_heading": "",
+        "programmatic_context": {
+          "kind": "li",
+          "text": "Transfer",
+          "table_headers": [],
+          "described_by": ""
+        }
+      },
+      "raw_html": "<a aria-current=\"page\" data-testid=\"nav-transfer\" href=\"/transfer\">Transfer</a>",
+      "inline_style": "",
+      "has_inline_color": false,
+      "parent_computed_style": {
+        "display": "list-item",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "cue_attributes": {
+        "role": "",
+        "aria_current": "page",
+        "aria_selected": "",
+        "aria_invalid": "",
+        "aria_expanded": "",
+        "aria_checked": "",
+        "aria_pressed": "",
+        "data_state": "",
+        "data_status": ""
+      }
+    },
+    {
+      "element_id": "e_25cfa258",
+      "kind": "visual_cue",
+      "tag": "div",
+      "role": null,
+      "selector": "div:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[1]/div[1]",
+      "text": "500.00 euros sent to Jordan Weber. Reference number FB-2026-000481",
+      "accessible_name": "500.00 euros sent to Jordan Weber. Reference number FB-2026-000481",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 160,
+        "y": 168.88,
+        "width": 960,
+        "height": 130
+      },
+      "computed_style": {
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(27, 36, 48)",
+        "background_color": "rgb(255, 255, 255)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "div",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_3159ee70",
+          "tag": "main",
+          "role": "",
+          "accessible_name": "Transfer",
+          "selector": "main#main-content"
+        },
+        "nearest_heading": {
+          "element_id": "e_65b1b783",
+          "tag": "h1",
+          "text": "Transfer sent",
+          "selector": "h1:nth-of-type(1)"
+        },
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "Transfer sent Back to accounts overview",
+        "parent_text": "Transfer sent500.00 euros sent to Jordan Weber.Reference number FB-2026-000481Back to accounts overview",
+        "section_heading": "Transfer sent"
+      },
+      "raw_html": "<div class=\"success-panel\" data-testid=\"transfer-sent-panel\"><p data-testid=\"sent-message\">500.00 euros sent to Jordan Weber.</p><p>Reference number <strong data-testid=\"sent-reference\">FB-2026-000481</strong></p></div>",
+      "inline_style": "",
+      "has_inline_color": false,
+      "parent_computed_style": {
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(27, 36, 48)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "cue_attributes": {
+        "role": "",
+        "aria_current": "",
+        "aria_selected": "",
+        "aria_invalid": "",
+        "aria_expanded": "",
+        "aria_checked": "",
+        "aria_pressed": "",
+        "data_state": "",
+        "data_status": ""
+      }
+    }
+  ],
+  "focusables": [
+    {
+      "element_id": "e_082ff6a6",
+      "kind": "focusable",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/a[1]",
+      "text": "Skip to main content",
+      "accessible_name": "Skip to main content",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": -9999,
+        "y": 15,
+        "width": 146.63,
+        "height": 24
+      },
+      "computed_style": {
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "header",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_c3cd39c9",
+          "tag": "header",
+          "role": "",
+          "accessible_name": "Skip to main content Fennick Bank Accounts Transactions Transfer Statements Profile Help",
+          "selector": "header:nth-of-type(1)"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "Fennick Bank",
+        "parent_text": "Skip to main contentFennick BankAccountsTransactionsTransferStatementsProfileHelp",
+        "section_heading": ""
+      },
+      "raw_html": "<a class=\"skip-link\" href=\"#main-content\">Skip to main content</a>",
+      "href": "#main-content",
+      "type": "",
+      "tabindex": null,
+      "tabindex_raw": null,
+      "tabindex_value": null,
+      "disabled": false,
+      "dom_order_index": 0,
+      "checked": null,
+      "selected": null,
+      "aria_controls": null,
+      "aria_expanded": null,
+      "aria_selected": null,
+      "aria_checked": null,
+      "aria_pressed": null
+    },
+    {
+      "element_id": "e_65fb3630",
+      "kind": "focusable",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/p[1]/a[1]",
+      "text": "Fennick Bank",
+      "accessible_name": "Fennick Bank",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 24,
+        "y": 13,
+        "width": 124.28,
+        "height": 27
+      },
+      "computed_style": {
+        "display": "inline",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "20px",
+        "font_weight": "700"
+      },
+      "structure": {
+        "parent_tag": "p",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_c3cd39c9",
+          "tag": "header",
+          "role": "",
+          "accessible_name": "Skip to main content Fennick Bank Accounts Transactions Transfer Statements Profile Help",
+          "selector": "header:nth-of-type(1)"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "",
+        "parent_text": "Fennick Bank",
+        "section_heading": "",
+        "programmatic_context": {
+          "kind": "p",
+          "text": "Fennick Bank",
+          "table_headers": [],
+          "described_by": ""
+        }
+      },
+      "raw_html": "<a data-testid=\"brand-link\" href=\"/accounts\">Fennick Bank</a>",
+      "href": "/accounts",
+      "type": "",
+      "tabindex": null,
+      "tabindex_raw": null,
+      "tabindex_value": null,
+      "disabled": false,
+      "dom_order_index": 1,
+      "checked": null,
+      "selected": null,
+      "aria_controls": null,
+      "aria_expanded": null,
+      "aria_selected": null,
+      "aria_checked": null,
+      "aria_pressed": null
+    },
+    {
+      "element_id": "e_4893a17f",
+      "kind": "focusable",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[1]/a[1]",
+      "text": "Accounts",
+      "accessible_name": "Accounts",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 172.28,
+        "y": 16,
+        "width": 64.8,
+        "height": 21
+      },
+      "computed_style": {
+        "display": "inline",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "li",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_d29d395f",
+          "tag": "nav",
+          "role": "",
+          "accessible_name": "Main",
+          "selector": "nav:nth-of-type(1)"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "",
+        "parent_text": "Accounts",
+        "section_heading": "",
+        "programmatic_context": {
+          "kind": "li",
+          "text": "Accounts",
+          "table_headers": [],
+          "described_by": ""
+        }
+      },
+      "raw_html": "<a data-testid=\"nav-accounts\" href=\"/accounts\">Accounts</a>",
+      "href": "/accounts",
+      "type": "",
+      "tabindex": null,
+      "tabindex_raw": null,
+      "tabindex_value": null,
+      "disabled": false,
+      "dom_order_index": 2,
+      "checked": null,
+      "selected": null,
+      "aria_controls": null,
+      "aria_expanded": null,
+      "aria_selected": null,
+      "aria_checked": null,
+      "aria_pressed": null
+    },
+    {
+      "element_id": "e_ad67ff23",
+      "kind": "focusable",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[2]/a[1]",
+      "text": "Transactions",
+      "accessible_name": "Transactions",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 253.08,
+        "y": 16,
+        "width": 86.59,
+        "height": 21
+      },
+      "computed_style": {
+        "display": "inline",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "li",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_d29d395f",
+          "tag": "nav",
+          "role": "",
+          "accessible_name": "Main",
+          "selector": "nav:nth-of-type(1)"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "",
+        "parent_text": "Transactions",
+        "section_heading": "",
+        "programmatic_context": {
+          "kind": "li",
+          "text": "Transactions",
+          "table_headers": [],
+          "described_by": ""
+        }
+      },
+      "raw_html": "<a data-testid=\"nav-transactions\" href=\"/transactions?account=everyday\">Transactions</a>",
+      "href": "/transactions?account=everyday",
+      "type": "",
+      "tabindex": null,
+      "tabindex_raw": null,
+      "tabindex_value": null,
+      "disabled": false,
+      "dom_order_index": 3,
+      "checked": null,
+      "selected": null,
+      "aria_controls": null,
+      "aria_expanded": null,
+      "aria_selected": null,
+      "aria_checked": null,
+      "aria_pressed": null
+    },
+    {
+      "element_id": "e_c7adc0fe",
+      "kind": "focusable",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[3]/a[1]",
+      "text": "Transfer",
+      "accessible_name": "Transfer",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 355.67,
+        "y": 16,
+        "width": 61.03,
+        "height": 21
+      },
+      "computed_style": {
+        "display": "inline",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "700"
+      },
+      "structure": {
+        "parent_tag": "li",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_d29d395f",
+          "tag": "nav",
+          "role": "",
+          "accessible_name": "Main",
+          "selector": "nav:nth-of-type(1)"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "",
+        "parent_text": "Transfer",
+        "section_heading": "",
+        "programmatic_context": {
+          "kind": "li",
+          "text": "Transfer",
+          "table_headers": [],
+          "described_by": ""
+        }
+      },
+      "raw_html": "<a aria-current=\"page\" data-testid=\"nav-transfer\" href=\"/transfer\">Transfer</a>",
+      "href": "/transfer",
+      "type": "",
+      "tabindex": null,
+      "tabindex_raw": null,
+      "tabindex_value": null,
+      "disabled": false,
+      "dom_order_index": 4,
+      "checked": null,
+      "selected": null,
+      "aria_controls": null,
+      "aria_expanded": null,
+      "aria_selected": null,
+      "aria_checked": null,
+      "aria_pressed": null
+    },
+    {
+      "element_id": "e_60d3f6b2",
+      "kind": "focusable",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[4]/a[1]",
+      "text": "Statements",
+      "accessible_name": "Statements",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 432.7,
+        "y": 16,
+        "width": 78.75,
+        "height": 21
+      },
+      "computed_style": {
+        "display": "inline",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "li",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_d29d395f",
+          "tag": "nav",
+          "role": "",
+          "accessible_name": "Main",
+          "selector": "nav:nth-of-type(1)"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "",
+        "parent_text": "Statements",
+        "section_heading": "",
+        "programmatic_context": {
+          "kind": "li",
+          "text": "Statements",
+          "table_headers": [],
+          "described_by": ""
+        }
+      },
+      "raw_html": "<a data-testid=\"nav-statements\" href=\"/statements\">Statements</a>",
+      "href": "/statements",
+      "type": "",
+      "tabindex": null,
+      "tabindex_raw": null,
+      "tabindex_value": null,
+      "disabled": false,
+      "dom_order_index": 5,
+      "checked": null,
+      "selected": null,
+      "aria_controls": null,
+      "aria_expanded": null,
+      "aria_selected": null,
+      "aria_checked": null,
+      "aria_pressed": null
+    },
+    {
+      "element_id": "e_73ba4598",
+      "kind": "focusable",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[5]/a[1]",
+      "text": "Profile",
+      "accessible_name": "Profile",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 527.45,
+        "y": 16,
+        "width": 45.03,
+        "height": 21
+      },
+      "computed_style": {
+        "display": "inline",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "li",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_d29d395f",
+          "tag": "nav",
+          "role": "",
+          "accessible_name": "Main",
+          "selector": "nav:nth-of-type(1)"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "",
+        "parent_text": "Profile",
+        "section_heading": "",
+        "programmatic_context": {
+          "kind": "li",
+          "text": "Profile",
+          "table_headers": [],
+          "described_by": ""
+        }
+      },
+      "raw_html": "<a data-testid=\"nav-profile\" href=\"/profile\">Profile</a>",
+      "href": "/profile",
+      "type": "",
+      "tabindex": null,
+      "tabindex_raw": null,
+      "tabindex_value": null,
+      "disabled": false,
+      "dom_order_index": 6,
+      "checked": null,
+      "selected": null,
+      "aria_controls": null,
+      "aria_expanded": null,
+      "aria_selected": null,
+      "aria_checked": null,
+      "aria_pressed": null
+    },
+    {
+      "element_id": "e_28175ffd",
+      "kind": "focusable",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[6]/a[1]",
+      "text": "Help",
+      "accessible_name": "Help",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 588.48,
+        "y": 16,
+        "width": 33.02,
+        "height": 21
+      },
+      "computed_style": {
+        "display": "inline",
+        "visibility": "visible",
+        "color": "rgb(255, 255, 255)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "li",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_d29d395f",
+          "tag": "nav",
+          "role": "",
+          "accessible_name": "Main",
+          "selector": "nav:nth-of-type(1)"
+        },
+        "nearest_heading": {},
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "",
+        "parent_text": "Help",
+        "section_heading": "",
+        "programmatic_context": {
+          "kind": "li",
+          "text": "Help",
+          "table_headers": [],
+          "described_by": ""
+        }
+      },
+      "raw_html": "<a data-testid=\"nav-help\" href=\"/help\">Help</a>",
+      "href": "/help",
+      "type": "",
+      "tabindex": null,
+      "tabindex_raw": null,
+      "tabindex_value": null,
+      "disabled": false,
+      "dom_order_index": 7,
+      "checked": null,
+      "selected": null,
+      "aria_controls": null,
+      "aria_expanded": null,
+      "aria_selected": null,
+      "aria_checked": null,
+      "aria_pressed": null
+    },
+    {
+      "element_id": "e_3b7fac35",
+      "kind": "focusable",
+      "tag": "a",
+      "role": null,
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[1]/p[1]/a[1]",
+      "text": "Back to accounts overview",
+      "accessible_name": "Back to accounts overview",
+      "aria_label": null,
+      "aria_labelledby": null,
+      "aria_describedby": null,
+      "title": null,
+      "visible": true,
+      "bounding_box": {
+        "x": 160,
+        "y": 315.88,
+        "width": 185.66,
+        "height": 21
+      },
+      "computed_style": {
+        "display": "inline",
+        "visibility": "visible",
+        "color": "rgb(8, 69, 58)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      "structure": {
+        "parent_tag": "p",
+        "parent_role": null,
+        "nearest_landmark": {
+          "element_id": "e_3159ee70",
+          "tag": "main",
+          "role": "",
+          "accessible_name": "Transfer",
+          "selector": "main#main-content"
+        },
+        "nearest_heading": {
+          "element_id": "e_65b1b783",
+          "tag": "h1",
+          "text": "Transfer sent",
+          "selector": "h1:nth-of-type(1)"
+        },
+        "ancestor_roles": [],
+        "parent_form": null
+      },
+      "context": {
+        "nearby_text": "",
+        "parent_text": "Back to accounts overview",
+        "section_heading": "Transfer sent",
+        "programmatic_context": {
+          "kind": "p",
+          "text": "Back to accounts overview",
+          "table_headers": [],
+          "described_by": ""
+        }
+      },
+      "raw_html": "<a data-testid=\"back-to-accounts\" href=\"/accounts\">Back to accounts overview</a>",
+      "href": "/accounts",
+      "type": "",
+      "tabindex": null,
+      "tabindex_raw": null,
+      "tabindex_value": null,
+      "disabled": false,
+      "dom_order_index": 8,
+      "checked": null,
+      "selected": null,
+      "aria_controls": null,
+      "aria_expanded": null,
+      "aria_selected": null,
+      "aria_checked": null,
+      "aria_pressed": null
+    }
+  ],
+  "focus_order": [
+    {
+      "order": 1,
+      "element_id": "e_082ff6a6"
+    },
+    {
+      "order": 2,
+      "element_id": "e_65fb3630"
+    },
+    {
+      "order": 3,
+      "element_id": "e_4893a17f"
+    },
+    {
+      "order": 4,
+      "element_id": "e_ad67ff23"
+    },
+    {
+      "order": 5,
+      "element_id": "e_c7adc0fe"
+    },
+    {
+      "order": 6,
+      "element_id": "e_60d3f6b2"
+    },
+    {
+      "order": 7,
+      "element_id": "e_73ba4598"
+    },
+    {
+      "order": 8,
+      "element_id": "e_28175ffd"
+    },
+    {
+      "order": 9,
+      "element_id": "e_3b7fac35"
+    }
+  ],
+  "focus_traversal": [
+    {
+      "selector": "a.skip-link",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/a[1]",
+      "tag": "a",
+      "role": null,
+      "type": "",
+      "text": "Skip to main content",
+      "accessible_name_hint": "",
+      "tabindex": null,
+      "tabindex_value": null,
+      "dom_order_index": 0,
+      "is_visible": true,
+      "is_disabled": false,
+      "hidden": false,
+      "bounding_box": {
+        "x": 16,
+        "y": 16,
+        "width": 162.63,
+        "height": 40
+      },
+      "order": 1
+    },
+    {
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/p[1]/a[1]",
+      "tag": "a",
+      "role": null,
+      "type": "",
+      "text": "Fennick Bank",
+      "accessible_name_hint": "",
+      "tabindex": null,
+      "tabindex_value": null,
+      "dom_order_index": 1,
+      "is_visible": true,
+      "is_disabled": false,
+      "hidden": false,
+      "bounding_box": {
+        "x": 24,
+        "y": 13,
+        "width": 124.28,
+        "height": 27
+      },
+      "order": 2
+    },
+    {
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[1]/a[1]",
+      "tag": "a",
+      "role": null,
+      "type": "",
+      "text": "Accounts",
+      "accessible_name_hint": "",
+      "tabindex": null,
+      "tabindex_value": null,
+      "dom_order_index": 2,
+      "is_visible": true,
+      "is_disabled": false,
+      "hidden": false,
+      "bounding_box": {
+        "x": 172.28,
+        "y": 16,
+        "width": 64.8,
+        "height": 21
+      },
+      "order": 3
+    },
+    {
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[2]/a[1]",
+      "tag": "a",
+      "role": null,
+      "type": "",
+      "text": "Transactions",
+      "accessible_name_hint": "",
+      "tabindex": null,
+      "tabindex_value": null,
+      "dom_order_index": 3,
+      "is_visible": true,
+      "is_disabled": false,
+      "hidden": false,
+      "bounding_box": {
+        "x": 253.08,
+        "y": 16,
+        "width": 86.59,
+        "height": 21
+      },
+      "order": 4
+    },
+    {
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[3]/a[1]",
+      "tag": "a",
+      "role": null,
+      "type": "",
+      "text": "Transfer",
+      "accessible_name_hint": "",
+      "tabindex": null,
+      "tabindex_value": null,
+      "dom_order_index": 4,
+      "is_visible": true,
+      "is_disabled": false,
+      "hidden": false,
+      "bounding_box": {
+        "x": 355.67,
+        "y": 16,
+        "width": 61.03,
+        "height": 21
+      },
+      "order": 5
+    },
+    {
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[4]/a[1]",
+      "tag": "a",
+      "role": null,
+      "type": "",
+      "text": "Statements",
+      "accessible_name_hint": "",
+      "tabindex": null,
+      "tabindex_value": null,
+      "dom_order_index": 5,
+      "is_visible": true,
+      "is_disabled": false,
+      "hidden": false,
+      "bounding_box": {
+        "x": 432.7,
+        "y": 16,
+        "width": 78.75,
+        "height": 21
+      },
+      "order": 6
+    },
+    {
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[5]/a[1]",
+      "tag": "a",
+      "role": null,
+      "type": "",
+      "text": "Profile",
+      "accessible_name_hint": "",
+      "tabindex": null,
+      "tabindex_value": null,
+      "dom_order_index": 6,
+      "is_visible": true,
+      "is_disabled": false,
+      "hidden": false,
+      "bounding_box": {
+        "x": 527.45,
+        "y": 16,
+        "width": 45.03,
+        "height": 21
+      },
+      "order": 7
+    },
+    {
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/header[1]/nav[1]/ul[1]/li[6]/a[1]",
+      "tag": "a",
+      "role": null,
+      "type": "",
+      "text": "Help",
+      "accessible_name_hint": "",
+      "tabindex": null,
+      "tabindex_value": null,
+      "dom_order_index": 7,
+      "is_visible": true,
+      "is_disabled": false,
+      "hidden": false,
+      "bounding_box": {
+        "x": 588.48,
+        "y": 16,
+        "width": 33.02,
+        "height": 21
+      },
+      "order": 8
+    },
+    {
+      "selector": "a:nth-of-type(1)",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[1]/p[1]/a[1]",
+      "tag": "a",
+      "role": null,
+      "type": "",
+      "text": "Back to accounts overview",
+      "accessible_name_hint": "",
+      "tabindex": null,
+      "tabindex_value": null,
+      "dom_order_index": 8,
+      "is_visible": true,
+      "is_disabled": false,
+      "hidden": false,
+      "bounding_box": {
+        "x": 160,
+        "y": 315.88,
+        "width": 185.66,
+        "height": 21
+      },
+      "order": 9
+    }
+  ],
+  "relationships": [
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_c3cd39c9",
+      "to_element_id": "e_082ff6a6",
+      "method": "nearest"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_c3cd39c9",
+      "to_element_id": "e_65fb3630",
+      "method": "nearest"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_d29d395f",
+      "to_element_id": "e_4893a17f",
+      "method": "nearest"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_d29d395f",
+      "to_element_id": "e_ad67ff23",
+      "method": "nearest"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_d29d395f",
+      "to_element_id": "e_c7adc0fe",
+      "method": "nearest"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_d29d395f",
+      "to_element_id": "e_60d3f6b2",
+      "method": "nearest"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_d29d395f",
+      "to_element_id": "e_73ba4598",
+      "method": "nearest"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_d29d395f",
+      "to_element_id": "e_28175ffd",
+      "method": "nearest"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_3159ee70",
+      "to_element_id": "e_3b7fac35",
+      "method": "nearest"
+    },
+    {
+      "type": "heading_context",
+      "from_element_id": "e_65b1b783",
+      "to_element_id": "e_3b7fac35",
+      "method": "nearest_preceding"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_c3cd39c9",
+      "to_element_id": "e_f47e61f8",
+      "method": "nearest"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_d29d395f",
+      "to_element_id": "e_82d4ac30",
+      "method": "nearest"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_d29d395f",
+      "to_element_id": "e_85881550",
+      "method": "nearest"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_d29d395f",
+      "to_element_id": "e_b309c48d",
+      "method": "nearest"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_d29d395f",
+      "to_element_id": "e_8780cd25",
+      "method": "nearest"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_d29d395f",
+      "to_element_id": "e_71aa522d",
+      "method": "nearest"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_d29d395f",
+      "to_element_id": "e_233fb7c6",
+      "method": "nearest"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_3159ee70",
+      "to_element_id": "e_cb76d580",
+      "method": "nearest"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_3159ee70",
+      "to_element_id": "e_32748c99",
+      "method": "nearest"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_3159ee70",
+      "to_element_id": "e_65b1b783",
+      "method": "nearest"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_3159ee70",
+      "to_element_id": "e_25cfa258",
+      "method": "nearest"
+    },
+    {
+      "type": "heading_context",
+      "from_element_id": "e_65b1b783",
+      "to_element_id": "e_25cfa258",
+      "method": "nearest_preceding"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_3159ee70",
+      "to_element_id": "e_cfe4b74e",
+      "method": "nearest"
+    },
+    {
+      "type": "heading_context",
+      "from_element_id": "e_65b1b783",
+      "to_element_id": "e_cfe4b74e",
+      "method": "nearest_preceding"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_3159ee70",
+      "to_element_id": "e_a08d7d3d",
+      "method": "nearest"
+    },
+    {
+      "type": "heading_context",
+      "from_element_id": "e_65b1b783",
+      "to_element_id": "e_a08d7d3d",
+      "method": "nearest_preceding"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_3159ee70",
+      "to_element_id": "e_2731a303",
+      "method": "nearest"
+    },
+    {
+      "type": "heading_context",
+      "from_element_id": "e_65b1b783",
+      "to_element_id": "e_2731a303",
+      "method": "nearest_preceding"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_3159ee70",
+      "to_element_id": "e_ce653d01",
+      "method": "nearest"
+    },
+    {
+      "type": "heading_context",
+      "from_element_id": "e_65b1b783",
+      "to_element_id": "e_ce653d01",
+      "method": "nearest_preceding"
+    },
+    {
+      "type": "landmark_contains",
+      "from_element_id": "e_2cc01ad6",
+      "to_element_id": "e_ff4fd015",
+      "method": "nearest"
+    },
+    {
+      "type": "heading_context",
+      "from_element_id": "e_65b1b783",
+      "to_element_id": "e_ff4fd015",
+      "method": "nearest_preceding"
+    }
+  ],
+  "extraction_metadata": {
+    "status": "success",
+    "screenshot_path": "screenshot.png",
+    "truncated": false,
+    "truncation": {},
+    "limits": {
+      "max_text_length": 500,
+      "max_referenced_elements_per_state": 200,
+      "max_images_per_state": 400,
+      "max_videos_per_state": 50,
+      "max_media_cues_per_track": 500,
+      "max_media_track_wait_ms": 1500,
+      "max_links_per_state": 600,
+      "max_buttons_per_state": 400,
+      "max_forms_per_state": 50,
+      "max_form_controls_per_state": 400,
+      "max_headings_per_state": 300,
+      "max_landmarks_per_state": 50,
+      "max_tables_per_state": 50,
+      "max_language_samples_per_state": 120,
+      "max_visual_cues_per_state": 120,
+      "max_focusables_per_state": 250,
+      "max_focus_traversal_steps": 40,
+      "max_relationships_per_state": 500
+    }
+  },
+  "focus_traversal_metadata": {
+    "start_strategy": "focus_body_scroll_to_top_then_tab",
+    "max_steps": 40,
+    "captured_steps": 9,
+    "traversal_complete": true,
+    "partial": false,
+    "cycle_detected": false,
+    "stop_reason": "no_focusable_element",
+    "initial_focus_selector": "h1:nth-of-type(1)",
+    "focus_reset_target": "document.body"
+  }
+}

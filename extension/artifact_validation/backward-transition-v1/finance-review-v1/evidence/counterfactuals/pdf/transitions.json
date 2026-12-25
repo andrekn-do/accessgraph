@@ -1,0 +1,19 @@
+[
+  {
+    "from": "state_0000",
+    "to": "state_0001",
+    "action": {
+      "type": "focused_script_step",
+      "text": "Export as PDF",
+      "primary_trigger": {
+        "type": "click",
+        "selector": "#export-panel > button:nth-of-type(2)",
+        "dom_path": "div#export-panel>button:nth-of-type(2)",
+        "text": "Export as PDF",
+        "accessible_name": "Export as PDF",
+        "button_type": "button",
+        "tag_name": "button"
+      }
+    }
+  }
+]

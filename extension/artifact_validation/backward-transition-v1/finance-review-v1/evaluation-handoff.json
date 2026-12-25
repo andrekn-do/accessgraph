@@ -1,0 +1,80 @@
+{
+  "schema_version": "finance-temporary-handoff-v1",
+  "status": "offline-linked-not-confirmed",
+  "commit": "7964931dfdbf72e5b450dde9046996ddd99f779c",
+  "tree": "e2f7b09f53e0274b16257541efe07b01d3afdce2",
+  "freeze_hash": "1965a8866334e91cd2f2561e7f91cea5bb98635f7fd5a4c1a0732a83b0305a88",
+  "publication_directory": "extension/artifact_validation/backward-transition-v1/finance-review-v1",
+  "input_root": "evidence",
+  "membership": "finance-membership.json",
+  "inventory": "finance-evidence.sha256",
+  "prior_inventories": {
+    "extension/artifact_validation/backward-transition-v1/combined-evidence.sha256": "2a4de1a537bf7859273ba54ab40a1a53444db049a846050e0c765851f6fd5a3d",
+    "extension/artifact_validation/backward-transition-v1/checkout-review-v1/checkout-evidence.sha256": "06183dc6eae1ce504eb659f3e71abbb12a5dff9f38df33d958259dea84aeb1eb"
+  },
+  "original_full_inventory_digest": "94b3857ee5a5691cdbd88bd7f21c81a1713af2aa9f3efd6c84dfd98b839a5ae8",
+  "combined_case_manifest": "validation-manifest.json",
+  "cases": [
+    {
+      "case_id": "fp-sem-016",
+      "kind": "recapture",
+      "application": "finance-portal",
+      "configuration_id": "finance-portal-fp-sem-016",
+      "focal_states": [
+        "state_0000"
+      ],
+      "runs": {
+        "clean": {
+          "capture": "cases/fp-sem-016/clean",
+          "evaluation": "runs/finance-portal/finance-portal-fp-sem-016/clean"
+        },
+        "seeded": {
+          "capture": "cases/fp-sem-016/seeded",
+          "evaluation": "runs/finance-portal/finance-portal-fp-sem-016/seeded"
+        }
+      }
+    },
+    {
+      "case_id": "fp-sem-071",
+      "kind": "new",
+      "application": "finance-portal",
+      "configuration_id": "finance-portal-fp-sem-071",
+      "focal_states": [
+        "state_0001"
+      ],
+      "runs": {
+        "clean": {
+          "capture": "cases/fp-sem-071/clean",
+          "evaluation": "runs/finance-portal/finance-portal-fp-sem-071/clean"
+        },
+        "seeded": {
+          "capture": "cases/fp-sem-071/seeded",
+          "evaluation": "runs/finance-portal/finance-portal-fp-sem-071/seeded"
+        }
+      }
+    },
+    {
+      "case_id": "fp-sem-072",
+      "kind": "new",
+      "application": "finance-portal",
+      "configuration_id": "finance-portal-fp-sem-072",
+      "focal_states": [
+        "state_0001"
+      ],
+      "runs": {
+        "clean": {
+          "capture": "cases/fp-sem-072/clean",
+          "evaluation": "runs/finance-portal/finance-portal-fp-sem-072/clean"
+        },
+        "seeded": {
+          "capture": "cases/fp-sem-072/seeded",
+          "evaluation": "runs/finance-portal/finance-portal-fp-sem-072/seeded"
+        }
+      }
+    }
+  ],
+  "controls_outside_membership": [
+    "counterfactuals/standard",
+    "counterfactuals/pdf"
+  ]
+}

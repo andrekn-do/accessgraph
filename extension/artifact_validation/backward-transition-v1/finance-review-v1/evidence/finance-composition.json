@@ -1,0 +1,50 @@
+{
+  "status": "captured-not-validated",
+  "retained_runs": {
+    "cases/cp-sem-066/clean": "2d845623acfa5c3746d827e9803bc2e3e8839592f8d888499f48ac242b1be130",
+    "cases/cp-sem-066/seeded": "4ee6448c05ee27ead624a589e55c1ef21844b9ee69d5413c6ecba3b92981c630",
+    "cases/cp-sem-074/clean": "4e0f1cbddba05c814bf63a12c6a8e1d45860c873fd3d71ff5a185f56228dbb38",
+    "cases/cp-sem-074/seeded": "8f1115ba1185ee04025f60070a589da5856c6c9d4ebef3525687384ad0bf4da5",
+    "cases/tm-sem-005/clean": "37d64c5b0067dc1dc3664be0df69e8f2db1f5463e3d0eb8af69ccdaeadb8ddc9",
+    "cases/tm-sem-005/seeded": "7d292139de467ee642d9c7f7a54eb0ac90240f76e212ba39c2710ce0031f16f1",
+    "cases/tm-sem-006/clean": "ff84f319b0c74d0304df526d4d6ff26c6264a7686aa5ee8760307a173cc865cc",
+    "cases/tm-sem-006/seeded": "14fef80298cf31524e8c9b7f5865bf009a9227b5a0e2139dc56684885aaf6a9e",
+    "cases/tm-sem-010/clean": "beb3a5b0c54b4c07dd5649912dcf56359911c831efcd59b18e2c36ec5795c168",
+    "cases/tm-sem-010/seeded": "688ee8a781a2e7a349fe5ac3e6bd74a089505fbb57564ef8ccaa8d823889f6c7",
+    "cases/tm-sem-015/clean": "0ae6fe1c0fca8fd64726da12e6c59728e3d5fb875d66d2a8b7d7eb122a614cac",
+    "cases/tm-sem-015/seeded": "ed7639cc52155164db077533f5253ad1e7025673e911aed4dd7b29de3e2665f4",
+    "cases/tm-sem-115/clean": "5814e60e4deb5837a2c111d9e8754349c18df0aabccd51bf9a0a05b3da10abe5",
+    "cases/tm-sem-115/seeded": "646f7552dc22fc15979ff453373fad64c19a846468144cb0829a364b54eadcaf",
+    "references/course-cp-sem-066-initialized-step1-saved-backward-v1": "05d257779bd6a8e956952eeb77aa5dd04d6db73ef1310d60d797acd74e6b5ca6",
+    "references/course-cp-sem-066-natural-step2-backward-v1": "b069463d1fd17b9afe85be41ca4369a2363b62fb869ce070c5a0e2fdb27a2817",
+    "cases/co-sem-074/clean": "49c907a3ef5df1dc9818099b0386030deece09f42be0c9456cb351b8c0d4b58c",
+    "cases/co-sem-074/seeded": "dc26681dba97ef91074529962c009977898672fcae14356fec44ddf7c302658b",
+    "cases/co-sem-075/clean": "40ec9f2cdf84a31f7e6c33844ce25ce798c88987dac17bc4915ecc94b94875aa",
+    "cases/co-sem-075/seeded": "7c626c268ecca636050c94730b80649d8bc4c99f7ca0b83b78d24ec06ea5794b",
+    "cases/co-sem-131/clean": "fbc98f88a8768f261108f7dd6b20cd64c7abef3d144ea4ebe3ed270ffdd5c9a7",
+    "cases/co-sem-131/seeded": "abc01123bdc7eaa34fc8c811ea6d399f63c79d1a8d7374823c97b1fa57a8fbd7",
+    "cases/co-sem-132/clean": "cd3bb1fc3c491e61379d6a2df318b7f8b873778165929681cc4e2957acb455b3",
+    "cases/co-sem-132/seeded": "28b5743ed5427a5e959d002d3dab17ec54f03482e06190bb3b1ef8c49998838a",
+    "cases/co-sem-141/clean": "3d018459f89da29520f90e6545ddd4fdb9c7db5ffc9819537dbdc21d3eeb04d5",
+    "cases/co-sem-141/seeded": "dd8c3540384299643b175c6c005dc8c9fb8d24989392e7b5bf3eeb1fee4a86e3",
+    "cases/co-sem-142/clean": "ff5a9100f838d8a7122a47538103a95103ec1b8da00a1a18e5abeaa2c468c2a2",
+    "cases/co-sem-142/seeded": "457f630f3091b2c5fd68f302177f2b510c136354cf7522d6eefa8b569e828f21",
+    "counterfactuals/mastercard": "8853dd53b179d025fb0ebdc2acfb1300483e180eb81c0d978fb55f9331ea7444",
+    "counterfactuals/notebook-quantity": "578d78b3ca887a38cc60d997bcca89d45b6c91eff022f621641f6f82a573b753"
+  },
+  "finance_runs": {
+    "cases/fp-sem-016/clean": "4adc95c53a81d5811930718ceb20855fb2ab91a1d822c5e7e0adb4da195fd2e6",
+    "cases/fp-sem-016/seeded": "18f628bbde96f577d311e5a1bd7450aff32ca5ef33a4ad91e9ad4ea907255776",
+    "cases/fp-sem-071/clean": "25fc65ce0187d0f79b49ac1a8143d6ae8ce604172bd57b42defb68735e301c19",
+    "cases/fp-sem-071/seeded": "4e46b5c74170b452e8a6bf60daa50f2a7dcba9b8374bf0ef3b8208256e285422",
+    "cases/fp-sem-072/clean": "dcbb12914ca9ce20e713c33f015d44c786dedd66a09df666d0f6362d6b14fc12",
+    "cases/fp-sem-072/seeded": "af6758863765a5e3e141ea9dd7b757cf9838826af4e5566ee4ae9a29f3906ce6",
+    "counterfactuals/pdf": "fd6d8e2a98dd3d7781ee9ad48bb8c777323d0caa10774b645e831670adf25ffe",
+    "counterfactuals/standard": "687427c44dbca5f04a7addc18a72df77f332c3d27b836bacf23079a451f3377a"
+  },
+  "finance_source": {
+    "commit": "7964931dfdbf72e5b450dde9046996ddd99f779c",
+    "tree": "e2f7b09f53e0274b16257541efe07b01d3afdce2"
+  },
+  "finance_capture_plan_sha256": "7e54042cfbbf04f2d35200f80d256dcec365701a60ea6ecb717822c30ea540e5"
+}

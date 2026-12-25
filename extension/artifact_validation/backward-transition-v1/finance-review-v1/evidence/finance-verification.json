@@ -1,0 +1,52 @@
+{
+  "status": "technical-validation-pass",
+  "acquisition_identity": {
+    "commit": "7964931dfdbf72e5b450dde9046996ddd99f779c",
+    "tree": "e2f7b09f53e0274b16257541efe07b01d3afdce2"
+  },
+  "case_results": {
+    "tm-sem-005": "PASS",
+    "tm-sem-006": "PASS",
+    "tm-sem-010": "PASS",
+    "tm-sem-015": "PASS",
+    "tm-sem-115": "PASS",
+    "cp-sem-066": "PASS",
+    "cp-sem-074": "PASS",
+    "co-sem-074": "PASS",
+    "co-sem-075": "PASS",
+    "co-sem-131": "PASS",
+    "co-sem-132": "PASS",
+    "co-sem-141": "PASS",
+    "co-sem-142": "PASS",
+    "fp-sem-016": "PASS",
+    "fp-sem-071": "PASS",
+    "fp-sem-072": "PASS"
+  },
+  "controls": {
+    "standard": {
+      "size": [
+        1280,
+        900
+      ],
+      "rgba_sha256": "3798484beb964d5cab1018d022987c94cd563c70cfa610867e3b0048ac250e20",
+      "different_pixels": 0
+    },
+    "pdf": {
+      "size": [
+        1280,
+        2079
+      ],
+      "rgba_sha256": "8e940fdc9bf8ff1f719ca06f3388542f2dea8415eb9e7acb63ace85e615c3ce2",
+      "different_pixels": 0
+    }
+  },
+  "artifact_file_counts": {
+    "finance": 94,
+    "retained": 632
+  },
+  "retained_runs_byte_identical": 30,
+  "finance_runs": 8,
+  "model_evaluation": false,
+  "activation": false,
+  "review": "pending independent review"
+}

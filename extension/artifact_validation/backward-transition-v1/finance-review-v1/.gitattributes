@@ -1,0 +1,4 @@
+evidence/** -text -whitespace
+finance-evidence.sha256 -text
+publication-inventory.csv -text
+handoff.sha256 -text

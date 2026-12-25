@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-12-24T23:57:51.876043+00:00",
+  "run_id": "pdf",
+  "run_dir": "D:\\Thesis\\checkpoint-reviews\\accessgraph-backward-transition-v1-finance-review-v1\\counterfactuals\\pdf",
+  "generator": "focused_scripted_state_normalizer",
+  "acquisition_method": "focused_scripted",
+  "app_name": "finance-portal",
+  "benchmark_name": "finance-portal-finance-portal-clean",
+  "source_script": "extension/scripts/backward_transition_capture.py",
+  "source_assertion_run_dir": null,
+  "ordinary_crawler_policy_changed": false,
+  "semantic_judgments_included": false,
+  "state_count": 2,
+  "transition_count": 1,
+  "states": [
+    {
+      "state_id": "state_0000",
+      "benchmark_state_id": "FP-S002",
+      "focused_state_name": "transactions-export-choices",
+      "route": "/transactions",
+      "parent_state_id": null
+    },
+    {
+      "state_id": "state_0001",
+      "benchmark_state_id": "FP-S002",
+      "focused_state_name": "transactions-export-configuration",
+      "route": "/transactions",
+      "parent_state_id": "state_0000"
+    }
+  ]
+}

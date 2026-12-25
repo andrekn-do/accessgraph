@@ -1,0 +1,118 @@
+{
+  "state_id": "state_0001",
+  "url": "http://127.0.0.1:57949/transfer/sent",
+  "depth": 1,
+  "parent_state": "state_0000",
+  "action_from_parent": {
+    "type": "focused_script_step",
+    "text": "Pay 500.50 euros",
+    "primary_trigger": {
+      "type": "click",
+      "selector": "[data-testid=\"pay-button\"]",
+      "data_testid": "pay-button",
+      "dom_path": "main#main-content>div>div>div>button:nth-of-type(1)",
+      "text": "Pay 500.50 euros",
+      "accessible_name": "Pay 500.50 euros",
+      "button_type": "button",
+      "tag_name": "button"
+    }
+  },
+  "route": "/transfer/sent",
+  "title": "Standard transfer sent | Fennick Bank",
+  "html_hash": "2482f82743f87926dc28cd848244dbba3d1cccd1417c77a65e49466cd4c8a01b",
+  "dom_identity_hash": "5302a8f18055608fd6d93cb86a84a69d09351a269ef4a1ddef03f9e94f0e4eee",
+  "html": "dom.html",
+  "screenshot": "screenshot.png",
+  "screenshot_mode": "full_page",
+  "aria_snapshot": {
+    "status": "ok",
+    "path": "aria_snapshot.json"
+  },
+  "accessibility_context": "accessibility_context.json",
+  "screenshot_tiles": [],
+  "coordinate_space": {
+    "schema_version": "coordinate_space_v1",
+    "bounding_boxes": {
+      "units": "css_pixels",
+      "origin": "viewport",
+      "source": "Element.getBoundingClientRect",
+      "captured_with": "accessibility_context"
+    },
+    "screenshot": {
+      "units": "image_pixels",
+      "mode": "full_page",
+      "image": {
+        "status": "ok",
+        "width": 1280,
+        "height": 900,
+        "mode": "RGB"
+      }
+    },
+    "screenshot_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "client_width": 1280,
+        "client_height": 900
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 900
+      },
+      "captured_at_utc": "2026-12-24T23:57:35.348426Z",
+      "status": "ok"
+    },
+    "evidence_capture": {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "client_width": 1280,
+        "client_height": 900
+      },
+      "device_pixel_ratio": 1,
+      "scroll_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "document": {
+        "scroll_width": 1280,
+        "scroll_height": 900
+      },
+      "captured_at_utc": "2026-12-24T23:57:35.814461Z",
+      "status": "ok"
+    },
+    "capture_order": [
+      "dom_snapshot",
+      "screenshot_coordinate_metrics",
+      "primary_screenshot",
+      "tile_screenshots",
+      "aria_snapshot",
+      "accessibility_context",
+      "evidence_coordinate_metrics"
+    ],
+    "transform_note": "Bounding boxes use viewport-relative CSS pixels. Full-page screenshot coordinates require scroll-offset and image-scale handling; viewport screenshots require image-to-viewport scaling.",
+    "warnings": []
+  },
+  "focused_acquisition": {
+    "schema_version": "1",
+    "method": "focused_scripted",
+    "app_name": "finance-portal",
+    "benchmark_name": "finance-portal-finance-portal-fp-sem-071",
+    "benchmark_state_id": "FP-S005",
+    "focused_state_name": "transfer-sent",
+    "action_path": [
+      "Fill transfer form",
+      "Select instant",
+      "Review transfer",
+      "Pay 500.50 euros"
+    ],
+    "active_test_id": null,
+    "key_validated_selectors": [],
+    "source_script": "extension/scripts/backward_transition_capture.py"
+  }
+}

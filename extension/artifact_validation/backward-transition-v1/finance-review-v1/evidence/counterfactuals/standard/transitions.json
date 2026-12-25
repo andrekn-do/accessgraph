@@ -1,0 +1,20 @@
+[
+  {
+    "from": "state_0000",
+    "to": "state_0001",
+    "action": {
+      "type": "focused_script_step",
+      "text": "Pay 500.00 euros",
+      "primary_trigger": {
+        "type": "click",
+        "selector": "[data-testid=\"pay-button\"]",
+        "data_testid": "pay-button",
+        "dom_path": "main#main-content>div>div>div>button:nth-of-type(1)",
+        "text": "Pay 500.00 euros",
+        "accessible_name": "Pay 500.00 euros",
+        "button_type": "button",
+        "tag_name": "button"
+      }
+    }
+  }
+]

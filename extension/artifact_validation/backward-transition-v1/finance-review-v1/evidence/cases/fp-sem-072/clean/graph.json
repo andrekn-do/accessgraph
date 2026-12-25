@@ -1,0 +1,77 @@
+{
+  "start_state": "state_0000",
+  "states": [
+    "state_0000",
+    "state_0001"
+  ],
+  "nodes": [
+    {
+      "state_id": "state_0000",
+      "url": "http://127.0.0.1:57949/transactions?account=everyday",
+      "route": "/transactions",
+      "title": "Everyday account transactions | Fennick Bank",
+      "html_hash": "0236661b2dffc9fb21baa0fedf19d30812abb61d215bd8aff38ed6f57c05e4aa",
+      "dom_identity_hash": "2be7b9f68f1e01421bf08672aa4a96dc474a7f2507fa64e5589f8179ec77650c",
+      "stable_state_key": "dd42659fd661ca415acacc1e8954ed62746b36e5875e469cc236654810211c39",
+      "parent_state_id": null,
+      "incoming_action": null,
+      "depth": 0,
+      "acquisition_method": "focused_scripted",
+      "benchmark_state_id": "FP-S002",
+      "focused_state_name": "transactions-export-choices"
+    },
+    {
+      "state_id": "state_0001",
+      "url": "http://127.0.0.1:57949/transactions?account=everyday",
+      "route": "/transactions",
+      "title": "Everyday account transactions | Fennick Bank",
+      "html_hash": "1887d7e0f72012916e226111fb9fc364ccc1d77f3549fc3fc46e42218ad40e48",
+      "dom_identity_hash": "7937b0bb4618c16da04b6f4454449886b1d054f8994648df5251fa211445bc93",
+      "stable_state_key": "a7d40a7f0a8161cd1247f9c105c7f3a3e47dd02a08c00840d5e7838fce179c5d",
+      "parent_state_id": "state_0000",
+      "incoming_action": {
+        "type": "focused_script_step",
+        "text": "Export as CSV",
+        "primary_trigger": {
+          "type": "click",
+          "selector": "#export-panel > button:nth-of-type(1)",
+          "dom_path": "div#export-panel>button:nth-of-type(1)",
+          "text": "Export as CSV",
+          "accessible_name": "Export as CSV",
+          "button_type": "button",
+          "tag_name": "button"
+        }
+      },
+      "depth": 1,
+      "acquisition_method": "focused_scripted",
+      "benchmark_state_id": "FP-S002",
+      "focused_state_name": "transactions-export-configuration"
+    }
+  ],
+  "edges": [
+    {
+      "from": "state_0000",
+      "to": "state_0001",
+      "action": {
+        "type": "focused_script_step",
+        "text": "Export as CSV",
+        "primary_trigger": {
+          "type": "click",
+          "selector": "#export-panel > button:nth-of-type(1)",
+          "dom_path": "div#export-panel>button:nth-of-type(1)",
+          "text": "Export as CSV",
+          "accessible_name": "Export as CSV",
+          "button_type": "button",
+          "tag_name": "button"
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "acquisition_method": "focused_scripted",
+    "app_name": "finance-portal",
+    "benchmark_name": "finance-portal-finance-portal-clean",
+    "state_count": 2,
+    "transition_count": 1
+  }
+}
