@@ -92,7 +92,7 @@ export default function App() {
   const accountId = getAccount(searchParams.get("account"))
     ? searchParams.get("account")
     : "everyday";
-  const { speedSpecificReceipt } = getFinanceCaseFeatures(financeProfileId);
+  const { speedSpecificReceipt, exportConfiguration } = getFinanceCaseFeatures(financeProfileId);
   let pageTitle = getPageTitle(routeId, accountId, displayLanguage, searchParams);
   if (routeId === "transferSent" && speedSpecificReceipt) {
     pageTitle = transferDraft.speed === "instant"
@@ -188,6 +188,7 @@ export default function App() {
             <AccountsPage {...pageProps} />
           ) : routeId === "transactions" ? (
             <TransactionsPage
+              exportConfiguration={exportConfiguration}
               key={`${accountId}${location.search}`}
               {...pageProps}
               accountId={accountId}

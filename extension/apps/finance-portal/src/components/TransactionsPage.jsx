@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getFinanceEffect } from "../benchmark/effects.js";
 import { FINANCE_SUBJECTS } from "../benchmark/subjects.js";
 import {
@@ -33,7 +33,7 @@ function sortRows(rows, sort) {
   });
 }
 
-export function TransactionsPage({ benchmarkEffects, onNavigate, onRepeatTransfer, accountId, searchParams }) {
+export function TransactionsPage({ benchmarkEffects, exportConfiguration, onNavigate, onRepeatTransfer, accountId, searchParams }) {
   const account = getAccount(accountId);
   const allRows = COMPLETED_TRANSACTIONS[accountId];
   const pageCount = Math.max(1, Math.ceil(allRows.length / TRANSACTIONS_PER_PAGE));
@@ -49,6 +49,9 @@ export function TransactionsPage({ benchmarkEffects, onNavigate, onRepeatTransfe
   const [queryDraft, setQueryDraft] = useState("");
   const [query, setQuery] = useState("");
   const [exportStatus, setExportStatus] = useState("");
+  const [exportFormat, setExportFormat] = useState(null);
+  const formatButtons = useRef({});
+  const previousFormat = useRef(null);
   const [filterStatus, setFilterStatus] = useState("");
 
   const effect = (subject, property, cleanValue) =>
@@ -88,6 +91,29 @@ export function TransactionsPage({ benchmarkEffects, onNavigate, onRepeatTransfe
     ? allRows.filter((row) => row.description.toLowerCase().includes(query.toLowerCase()))
     : [];
   const resultsHeadingClean = `${searchMatches.length} ${searchMatches.length === 1 ? "transaction" : "transactions"} found`;
+
+  useEffect(() => {
+    if (!exportFormat && previousFormat.current) {
+      formatButtons.current[previousFormat.current]?.focus();
+    }
+    previousFormat.current = exportFormat;
+  }, [exportFormat]);
+
+  function prepareExport(event) {
+    event.preventDefault();
+    const filename = event.currentTarget.elements.filename.value.trim();
+    setExportStatus(`${exportFormat} export prepared. ${filename}.${exportFormat.toLowerCase()}`);
+    setExportFormat(null);
+  }
+
+  function chooseExportFormat(format) {
+    if (!exportConfiguration) {
+      setExportStatus(`${format} export prepared.`);
+      return;
+    }
+    setExportStatus("");
+    setExportFormat(format);
+  }
 
   function ariaSortFor(key) {
     if (sort.key !== key) {
@@ -239,7 +265,10 @@ export function TransactionsPage({ benchmarkEffects, onNavigate, onRepeatTransfe
           type="button"
           aria-expanded={exportOpen}
           aria-controls="export-panel"
-          onClick={() => setExportOpen((open) => !open)}
+          onClick={() => {
+            setExportOpen((open) => !open);
+            setExportFormat(null);
+          }}
           data-testid="export-options"
         >
           Export options
@@ -274,11 +303,46 @@ export function TransactionsPage({ benchmarkEffects, onNavigate, onRepeatTransfe
       </div>
 
       <div id="export-panel" className="panel" hidden={!panelOpen["export-panel"]} data-testid="export-panel">
-        <h2>Export options</h2>
-        <p>Export the completed transactions of the {account.name.toLowerCase()}.</p>
-        <button type="button" onClick={() => setExportStatus("CSV export prepared.")}>Export as CSV</button>
-        <button type="button" onClick={() => setExportStatus("PDF export prepared.")}>Export as PDF</button>
-        <p role="status">{exportStatus}</p>
+        {exportFormat ? (
+          <form onSubmit={prepareExport}>
+            <h2 id="export-configuration-heading" data-testid={S.exportHeading.testId}>
+              {exportFormat === "CSV"
+                ? effect(S.exportHeading, "text", "CSV export options")
+                : "PDF export options"}
+            </h2>
+            <div className="field">
+              <label htmlFor="export-filename">Filename</label>
+              <input
+                id="export-filename"
+                name="filename"
+                autoFocus
+                required
+                defaultValue="transactions"
+                pattern={String.raw`(?=.*\S)[^.\/\\]+`}
+                aria-describedby="filename-hint"
+              />
+              <p id="filename-hint">Enter a filename without a file extension or path.</p>
+            </div>
+            <button type="button" onClick={() => setExportFormat(null)}>Back</button>
+            <button type="submit">Prepare export</button>
+          </form>
+        ) : (
+          <>
+            <h2>Export options</h2>
+            <p>Export the completed transactions of the {account.name.toLowerCase()}.</p>
+            {["CSV", "PDF"].map((format) => (
+              <button
+                key={format}
+                type="button"
+                ref={(button) => { formatButtons.current[format] = button; }}
+                onClick={() => chooseExportFormat(format)}
+              >
+                Export as {format}
+              </button>
+            ))}
+            <p role="status">{exportStatus}</p>
+          </>
+        )}
       </div>
 
       {PENDING_TRANSACTIONS[accountId].length ? (

@@ -51,6 +51,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     value: "col-category",
   }),
   Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.csvExportHeadingPdf,
+    subjectId: FINANCE_SUBJECTS.transactions.exportHeading.id,
+    property: "text",
+    value: "PDF export options",
+  }),
+  Object.freeze({
     seedId: FINANCE_BENCHMARK_SEEDS.showFiltersRevealsExportPanel,
     subjectId: FINANCE_SUBJECTS.transactions.showFilters.id,
     property: "controlsPanel",
