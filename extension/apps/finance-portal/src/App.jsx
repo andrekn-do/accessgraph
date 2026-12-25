@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getFinanceEffect, resolveFinanceEffects } from "./benchmark/effects.js";
-import { getConfiguredFinanceProfileId, resolveFinanceProfile } from "./benchmark/profiles.js";
+import { getConfiguredFinanceProfileId, getFinanceCaseFeatures, resolveFinanceProfile } from "./benchmark/profiles.js";
 import { FINANCE_SUBJECTS } from "./benchmark/subjects.js";
 import { AccountsPage } from "./components/AccountsPage.jsx";
 import { AppHeader } from "./components/AppHeader.jsx";
@@ -92,7 +92,13 @@ export default function App() {
   const accountId = getAccount(searchParams.get("account"))
     ? searchParams.get("account")
     : "everyday";
-  const pageTitle = getPageTitle(routeId, accountId, displayLanguage, searchParams);
+  const { speedSpecificReceipt } = getFinanceCaseFeatures(financeProfileId);
+  let pageTitle = getPageTitle(routeId, accountId, displayLanguage, searchParams);
+  if (routeId === "transferSent" && speedSpecificReceipt) {
+    pageTitle = transferDraft.speed === "instant"
+      ? getFinanceEffect(benchmarkEffects, FINANCE_SUBJECTS.page.transferSent.id, "instantTitle", "Instant transfer sent")
+      : "Standard transfer sent";
+  }
   const documentTitle = getFinanceEffect(
     benchmarkEffects,
     FINANCE_SUBJECTS.page[routeId].id,

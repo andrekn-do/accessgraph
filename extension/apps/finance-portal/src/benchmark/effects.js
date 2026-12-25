@@ -93,6 +93,12 @@ export const FINANCE_EFFECTS = Object.freeze([
     value: "Completed",
   }),
   Object.freeze({
+    seedId: FINANCE_BENCHMARK_SEEDS.instantTransferSentTitleStandard,
+    subjectId: FINANCE_SUBJECTS.page.transferSent.id,
+    property: "instantTitle",
+    value: "Standard transfer sent",
+  }),
+  Object.freeze({
     seedId: FINANCE_BENCHMARK_SEEDS.transferSentTitleFailed,
     subjectId: FINANCE_SUBJECTS.page.transferSent.id,
     property: "title",

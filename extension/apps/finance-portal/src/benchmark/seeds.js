@@ -14,6 +14,7 @@ export const FINANCE_BENCHMARK_SEEDS = Object.freeze({
   branchMapAltMarktplatz: "fp-sem-014",
   failedStatusIconAltCompleted: "fp-sem-015",
   transferSentTitleFailed: "fp-sem-016",
+  instantTransferSentTitleStandard: "fp-sem-071",
   everydayTransactionsTitleSavings: "fp-sem-017",
   notFoundTitleAccountsOverview: "fp-sem-018",
   transferTitleSiteNameOnly: "fp-sem-019",

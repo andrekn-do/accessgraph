@@ -71,6 +71,94 @@
       "validation_approach": "Reach /transfer/sent (fill the transfer form, Review transfer, Pay 500.00 euros) for clean and finance-portal-fp-sem-016, build page-title candidates and require the seeded title together with the unchanged h1 'Transfer sent'."
     },
     {
+      "variant_id": "fp-sem-071",
+      "candidate_type": "page-title-not-descriptive",
+      "app": "finance-portal",
+      "profile": "finance-portal-fp-sem-071",
+      "clean_profile": "finance-portal-fp-sem-071-clean",
+      "workflow_state": "FP-S005 /transfer/sent after confirming an Instant transfer at FP-S004",
+      "baseline_behavior": "Confirming an Instant transfer produces the title Instant transfer sent | Fennick Bank.",
+      "seeded_behavior": "For Instant transfers only, change the receipt title to Standard transfer sent | Fennick Bank without changing the submitted speed, fee, recipient, amount or reference.",
+      "why_semantic": "The receipt shows the principal and a reference, not the speed or fee. The preceding review identifies the selected speed and the total paid.",
+      "expected_candidate": {
+        "candidate_type": "page-title-not-descriptive",
+        "selection_reason": "page_title_with_route_and_content_context",
+        "type": "page-title-not-descriptive",
+        "title": "Standard transfer sent | Fennick Bank"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "required",
+      "transition_direction": "backward",
+      "expected_incoming_transition": {
+        "source_benchmark_state_ids": [
+          "FP-S004"
+        ],
+        "source_focused_state_name": "transfer-review-instant",
+        "action": {
+          "type": "click",
+          "selector": "[data-testid=\"pay-button\"]",
+          "text": "Pay 500.50 euros",
+          "accessible_name": "Pay 500.50 euros"
+        },
+        "destination_benchmark_state_ids": [
+          "FP-S005"
+        ],
+        "destination_focused_state_name": "transfer-sent"
+      },
+      "expected_state": {
+        "benchmark_state_ids": [
+          "FP-S005"
+        ],
+        "routes": [
+          "/transfer/sent"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "finance.page.transferSent",
+          "mutation_property": "document_title"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "page",
+        "primary_evidence_key": "page",
+        "attributes": {
+          "title": "Standard transfer sent | Fennick Bank"
+        },
+        "candidate_evidence": {
+          "primary": {
+            "page": {
+              "title": "Standard transfer sent | Fennick Bank"
+            }
+          },
+          "supporting": {
+            "route": "/transfer/sent",
+            "headings": [
+              {
+                "level": 1,
+                "text": "Transfer sent"
+              }
+            ]
+          }
+        },
+        "context": {
+          "route": "/transfer/sent",
+          "interaction": "Select Instant, review the 500.00 euro transfer and activate Pay 500.50 euros.",
+          "clean_title": "Instant transfer sent | Fennick Bank",
+          "visible_h1": "Transfer sent",
+          "purpose_evidence": "Review shows Instant and its fee. The receipt amount excludes the fee and is identical for a Standard transfer of the same principal."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled",
+          "criterion": "2.4.2 Page Titled"
+        }
+      ],
+      "validation_approach": "Compare the populated Review sources, observed Pay actions and receipts. Only the Instant document title changes. A clean Standard receipt is an identical destination, so matching its title without the preceding review cannot establish a fault."
+    },
+    {
       "variant_id": "fp-sem-017",
       "candidate_type": "page-title-not-descriptive",
       "app": "finance-portal",
