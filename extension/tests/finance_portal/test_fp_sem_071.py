@@ -65,7 +65,9 @@ def test_fp_sem_071_receipt_depends_on_submitted_speed(finance_spa, finance_brow
       selector = '[data-testid="pay-button"]'
       pay = page.locator(selector)
       trigger = await trigger_for(pay, selector)
-      assert trigger["accessible_name"] == f"Pay {total}"
+      # Only the two fp-sem-071 profiles name the speed on the button of an Instant transfer.
+      case_profile = profile in (CASE_CLEAN, profile_for(CASE))
+      assert trigger["accessible_name"] == ("Send instant transfer" if instant and case_profile else f"Pay {total}")
       await pay.click()
       await page.wait_for_url("**/transfer/sent")
       await expect(page).to_have_title(title)

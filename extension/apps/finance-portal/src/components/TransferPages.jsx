@@ -363,15 +363,13 @@ export function TransferPage({ benchmarkEffects, draft, notice = "", onDraftChan
   );
 }
 
-export function TransferReviewPage({ benchmarkEffects, draft, onChange, onConfirm }) {
+export function TransferReviewPage({ benchmarkEffects, draft, onChange, onConfirm, speedSpecificReceipt = false }) {
   const amountText = `${formatEuros(parseAmount(draft.amount) ?? 0)} euros`;
   const totalText = `${formatEuros((parseAmount(draft.amount) ?? 0) + (draft.speed === "instant" ? 0.5 : 0))} euros`;
-  const payLabel = getFinanceEffect(
-    benchmarkEffects,
-    S.payButton.id,
-    "text",
-    `Pay ${totalText}`,
-  );
+  // With the speed-specific receipt feature (one case, seeded and clean), the Pay button of an Instant transfer names the speed.
+  const payLabel = speedSpecificReceipt && draft.speed === "instant"
+    ? "Send instant transfer"
+    : getFinanceEffect(benchmarkEffects, S.payButton.id, "text", `Pay ${totalText}`);
   const international = draft.recipientType === "international";
 
   return (

@@ -98,8 +98,8 @@
         "action": {
           "type": "click",
           "selector": "[data-testid=\"pay-button\"]",
-          "text": "Pay 500.50 euros",
-          "accessible_name": "Pay 500.50 euros"
+          "text": "Send instant transfer",
+          "accessible_name": "Send instant transfer"
         },
         "destination_benchmark_state_ids": [
           "FP-S005"
@@ -144,10 +144,10 @@
         },
         "context": {
           "route": "/transfer/sent",
-          "interaction": "Select Instant, review the 500.00 euro transfer and activate Pay 500.50 euros.",
+          "interaction": "Select Instant, review the 500.00 euro transfer and activate Send instant transfer.",
           "clean_title": "Instant transfer sent | Fennick Bank",
           "visible_h1": "Transfer sent",
-          "purpose_evidence": "Review shows Instant and its fee. The receipt amount excludes the fee and is identical for a Standard transfer of the same principal."
+          "purpose_evidence": "Review shows Instant and its fee, and its button reads Send instant transfer. The receipt amount excludes the fee and is identical for a Standard transfer of the same principal."
         }
       },
       "wcag_wai_basis": [

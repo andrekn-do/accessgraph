@@ -223,6 +223,7 @@ export default function App() {
             <TransferReviewPage
               {...pageProps}
               draft={transferDraft}
+              speedSpecificReceipt={speedSpecificReceipt}
               onChange={() => {
                 setTransferStage("form");
                 navigateTo("/transfer");
