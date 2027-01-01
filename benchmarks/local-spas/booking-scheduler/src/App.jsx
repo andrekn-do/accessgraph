@@ -3,7 +3,11 @@ import {
   getBookingEffect,
   resolveBookingEffects,
 } from "./benchmark/effects.js";
-import { resolveBookingProfile } from "./benchmark/profiles.js";
+import {
+  getBookingCaseFeatures,
+  getConfiguredBookingProfileId,
+  resolveBookingProfile,
+} from "./benchmark/profiles.js";
 import { BOOKING_SUBJECTS } from "./benchmark/subjects.js";
 import { AppHeader } from "./components/AppHeader.jsx";
 import { ConfirmationPage } from "./components/ConfirmationPage.jsx";
@@ -84,10 +88,13 @@ export default function App() {
   const [appState, setAppState] = useState(getInitialAppState);
   const routeHeadingRef = useRef(null);
   const hasMountedRef = useRef(false);
-  const benchmarkEffects = useMemo(
-    () => resolveBookingEffects(resolveBookingProfile()),
-    [],
-  );
+  const { benchmarkEffects, previousSlotHeading } = useMemo(() => {
+    const profile = getConfiguredBookingProfileId();
+    return {
+      benchmarkEffects: resolveBookingEffects(resolveBookingProfile(profile)),
+      ...getBookingCaseFeatures(profile),
+    };
+  }, []);
 
   const routeId = getRouteId(appState.currentPath);
   const pageTitle = getPageTitle(routeId);
@@ -379,6 +386,7 @@ export default function App() {
         ) : routeId === "schedule" && selectedService ? (
           <SchedulePage
             benchmarkEffects={benchmarkEffects}
+            previousSlotHeading={previousSlotHeading}
             selectedService={selectedService}
             selectedDate={appState.selectedDate}
             selectedSlotTime={appState.selectedSlotTime}

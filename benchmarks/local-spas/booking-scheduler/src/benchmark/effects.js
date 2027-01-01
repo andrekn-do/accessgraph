@@ -318,6 +318,13 @@ export const BOOKING_EFFECTS = Object.freeze([
     validationTargetDomPathOverride: "document>html[0]",
     value: "fr",
   }),
+  Object.freeze({
+    seedId: BOOKING_BENCHMARK_SEEDS.previousSlotHeading,
+    subjectId: BOOKING_SUBJECTS.schedule.previousSlotHeading.id,
+    property: "text",
+    validationTargetDomPathOverride: "id:slot-list-heading>#text[0]",
+    value: "Choose a new time (previously June 16, 13:00)",
+  }),
 ]);
 
 export function resolveBookingEffects(

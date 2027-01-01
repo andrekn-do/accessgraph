@@ -158,6 +158,11 @@ export const BOOKING_SUBJECTS = Object.freeze({
       "slot-list",
       "Appointment time options for the selected fixture date.",
     ),
+    previousSlotHeading: subject(
+      "booking.schedule.previousSlotHeading",
+      "previous-slot-heading",
+      "Heading recalling the appointment time displaced by a date change.",
+    ),
     slot0900: subject(
       "booking.schedule.slot.0900",
       "slot-button-0900",

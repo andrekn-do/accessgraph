@@ -49,6 +49,7 @@ export const BOOKING_BENCHMARK_SEEDS = Object.freeze({
   confirmationPageLangSpanish: "bs-sem-160",
   detailsPageLangGerman: "bs-sem-161",
   reviewPageLangFrench: "bs-sem-162",
+  previousSlotHeading: "bs-sem-163",
 });
 
 export const BOOKING_BENCHMARK_SEED_IDS = Object.freeze(

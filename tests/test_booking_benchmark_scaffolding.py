@@ -91,12 +91,13 @@ def test_booking_production_catalogues_contain_implemented_profiles():
       "booking-bs-sem-160",
       "booking-bs-sem-161",
       "booking-bs-sem-162",
+      "booking-bs-sem-163",
     ],
     "cleanProfile": "booking-clean",
-    "effectCount": 50,
-    "mutationProfileCount": 50,
-    "profileCount": 51,
-    "seedCount": 50,
+    "effectCount": 51,
+    "mutationProfileCount": 51,
+    "profileCount": 53,
+    "seedCount": 51,
   }
 
 
@@ -767,6 +768,23 @@ def test_booking_bs_sem_162_profile_targets_only_review_page_language():
   }
 
 
+def test_booking_previous_time_profiles_share_only_the_feature():
+  runtime = _scaffolding_runtime()
+  assert runtime["previousSlotProfiles"] == [
+    "booking-bs-sem-163-clean",
+    "booking-bs-sem-163",
+  ]
+  assert runtime["bsSem163Clean"] == {"effects": {}, "seedIds": []}
+  assert runtime["bsSem163"] == {
+    "effects": {
+      "booking.schedule.previousSlotHeading": {
+        "text": "Choose a new time (previously June 16, 13:00)",
+      },
+    },
+    "seedIds": ["bs-sem-163"],
+  }
+
+
 def test_booking_profile_global_resolves_clean_and_rejects_unknown_values():
   configured = _scaffolding_runtime()["configuredGlobal"]
 
@@ -854,9 +872,10 @@ def test_booking_duplicate_subject_property_ownership_fails_explicitly():
 def test_booking_app_resolves_profile_and_effects_once_at_startup():
   app_source = (BOOKING_SRC / "App.jsx").read_text(encoding="utf-8")
 
-  assert "resolveBookingProfile()" in app_source
-  assert "resolveBookingEffects(resolveBookingProfile())" in app_source
-  assert "const benchmarkEffects = useMemo" in app_source
+  assert app_source.count("getConfiguredBookingProfileId()") == 1
+  assert "resolveBookingEffects(resolveBookingProfile(profile))" in app_source
+  assert "getBookingCaseFeatures(profile)" in app_source
+  assert "const { benchmarkEffects, previousSlotHeading } = useMemo" in app_source
   assert "window.location.pathname" not in (
     BOOKING_BENCHMARK_SRC / "effects.js"
   ).read_text(encoding="utf-8")
@@ -966,6 +985,9 @@ def _scaffolding_runtime() -> dict[str, object]:
       BOOKING_BS_SEM_160_PROFILE,
       BOOKING_BS_SEM_161_PROFILE,
       BOOKING_BS_SEM_162_PROFILE,
+      BOOKING_BS_SEM_163_PROFILE,
+      BOOKING_BS_SEM_163_CLEAN_PROFILE,
+      getBookingCaseFeatures,
       BOOKING_CLEAN_PROFILE,
       BOOKING_PROFILE_GLOBAL,
       BOOKING_PROFILES,
@@ -1160,11 +1182,12 @@ def _scaffolding_runtime() -> dict[str, object]:
           BOOKING_BS_SEM_160_PROFILE,
           BOOKING_BS_SEM_161_PROFILE,
           BOOKING_BS_SEM_162_PROFILE,
+          BOOKING_BS_SEM_163_PROFILE,
         ],
         cleanProfile: BOOKING_CLEAN_PROFILE,
         profileCount: Object.keys(BOOKING_PROFILES).length,
         mutationProfileCount: Object.keys(BOOKING_PROFILES).filter(
-          (profileId) => profileId !== BOOKING_CLEAN_PROFILE,
+          (profileId) => BOOKING_PROFILES[profileId].length > 0,
         ).length,
         seedCount: BOOKING_BENCHMARK_SEED_IDS.length,
         effectCount: BOOKING_EFFECTS.length,
@@ -1219,6 +1242,11 @@ def _scaffolding_runtime() -> dict[str, object]:
       bsSem160: resolveProduction(BOOKING_BS_SEM_160_PROFILE),
       bsSem161: resolveProduction(BOOKING_BS_SEM_161_PROFILE),
       bsSem162: resolveProduction(BOOKING_BS_SEM_162_PROFILE),
+      bsSem163: resolveProduction(BOOKING_BS_SEM_163_PROFILE),
+      bsSem163Clean: resolveProduction(BOOKING_BS_SEM_163_CLEAN_PROFILE),
+      previousSlotProfiles: Object.keys(BOOKING_PROFILES).filter(
+        (id) => getBookingCaseFeatures(id).previousSlotHeading,
+      ),
       baseline: {
         undefined: resolveProduction(undefined),
         null: resolveProduction(null),

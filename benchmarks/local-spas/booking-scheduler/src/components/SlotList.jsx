@@ -12,11 +12,12 @@ export function SlotList({
   benchmarkEffects = {},
   selectedDate,
   headingDate = selectedDate,
+  replacementHeading,
   slots,
   selectedSlotTime,
   onSelectSlot,
 }) {
-  const headingText = getBookingEffect(
+  const headingText = replacementHeading ?? getBookingEffect(
     benchmarkEffects,
     BOOKING_SUBJECTS.schedule.slotList.id,
     "text",
@@ -30,7 +31,12 @@ export function SlotList({
       data-testid="slot-list"
     >
       <div className="section-heading compact">
-        <h2 id="slot-list-heading">{headingText}</h2>
+        <h2
+          id="slot-list-heading"
+          data-testid={replacementHeading ? BOOKING_SUBJECTS.schedule.previousSlotHeading.testId : undefined}
+        >
+          {headingText}
+        </h2>
         <p>Choose one available appointment time.</p>
       </div>
 

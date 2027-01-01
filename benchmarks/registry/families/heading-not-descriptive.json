@@ -1309,6 +1309,87 @@
         }
       ],
       "validation_approach": "Capture the populated synthetic Payment state before Continue to review and the resulting Review state. Compare exact DOM and AX including the derived payment-region name. Independently compare a clean Mastercard with identical masked details. Incoming-transition and source-context metadata are review metadata; a destination heading match alone is insufficient."
+    },
+    {
+      "variant_id": "bs-sem-163",
+      "candidate_type": "heading-not-descriptive",
+      "app": "booking-scheduler",
+      "profile": "booking-bs-sem-163",
+      "clean_profile": "booking-bs-sem-163-clean",
+      "workflow_state": "BS-S002 /schedule after changing the date of a selected Consultation from June 16 to June 18",
+      "baseline_behavior": "Changing the date clears the selected time. The heading recalls June 16, 09:00 while the available times and summary reflect June 18.",
+      "seeded_behavior": "Only the replacement-time heading names 13:00 instead of 09:00. No new time is selected.",
+      "why_semantic": "The preceding date control shows the selected time. The same June 18 availability follows either June 16 selection, so the resulting screen cannot establish which time was cleared.",
+      "expected_candidate": {
+        "candidate_type": "heading-not-descriptive",
+        "type": "heading-not-descriptive"
+      },
+      "risk_subjectivity": "low",
+      "expected_human_judgment": "violation",
+      "graph_context_needed": "required",
+      "transition_direction": "backward",
+      "expected_incoming_transition": {
+        "source_benchmark_state_ids": [
+          "BS-S002"
+        ],
+        "source_focused_state_name": "schedule-consultation-june16-0900",
+        "action": {
+          "type": "fill",
+          "selector": "#booking-date",
+          "data_testid": "schedule-date-input",
+          "input_type": "date"
+        },
+        "destination_benchmark_state_ids": [
+          "BS-S002"
+        ],
+        "destination_focused_state_name": "schedule-consultation-june18-cleared"
+      },
+      "expected_state": {
+        "benchmark_state_ids": [
+          "BS-S002"
+        ],
+        "routes": [
+          "/schedule"
+        ]
+      },
+      "mutation_targets": [
+        {
+          "subject": "booking.schedule.previousSlotHeading",
+          "mutation_property": "text"
+        }
+      ],
+      "expected_evidence": {
+        "bucket": "headings",
+        "primary_evidence_key": "heading",
+        "selector_hint": "h2#slot-list-heading",
+        "attributes": {
+          "tag": "h2",
+          "text": "Choose a new time (previously June 16, 13:00)",
+          "level": 2
+        },
+        "candidate_evidence": {
+          "primary": {
+            "heading": {
+              "selector": "h2#slot-list-heading",
+              "text": "Choose a new time (previously June 16, 13:00)",
+              "level": 2,
+              "accessible_name": "Choose a new time (previously June 16, 13:00)"
+            }
+          }
+        },
+        "context": {
+          "route": "/schedule",
+          "clean_heading": "Choose a new time (previously June 16, 09:00)",
+          "purpose_evidence": "The Appointment date control shows June 16, 09:00 before the change. The new date is June 18 and all times are unselected."
+        }
+      },
+      "wcag_wai_basis": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+          "criterion": "2.4.6 Headings and Labels"
+        }
+      ],
+      "validation_approach": "Observe the populated date control and its change before comparing headings. Verify June 18 availability and no selection. Compare the seeded destination with a clean change from 13:00."
     }
   ]
 }

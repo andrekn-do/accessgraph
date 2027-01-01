@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { getBookingEffect } from "../benchmark/effects.js";
 import { BOOKING_SUBJECTS } from "../benchmark/subjects.js";
 import { ALTERNATE_FIXTURE_DATE, FIXTURE_DATE } from "../data/fixtures.js";
@@ -8,8 +9,14 @@ import { SlotList } from "./SlotList.jsx";
 import { StepProgress } from "./StepProgress.jsx";
 import { WorkflowLink } from "./WorkflowLink.jsx";
 
+function describeSlot({ date, time }) {
+  const [day] = formatFixtureDate(date).split(",");
+  return `${day}, ${time}`;
+}
+
 export function SchedulePage({
   benchmarkEffects = {},
+  previousSlotHeading = false,
   selectedService,
   selectedDate,
   selectedSlotTime,
@@ -21,6 +28,37 @@ export function SchedulePage({
   onContinueToDetails,
 }) {
   const showSlots = slots.length > 0;
+  const [previousSlot, setPreviousSlot] = useState(null);
+  const selectedSlot = previousSlotHeading && selectedSlotTime
+    ? { date: selectedDate, time: selectedSlotTime }
+    : null;
+
+  function changeDate(nextDate) {
+    if (previousSlotHeading && nextDate !== selectedDate) {
+      // Only a date change that displaces a selection has a previous time.
+      setPreviousSlot(selectedSlot);
+    }
+    onDateChange(nextDate);
+  }
+
+  let replacementHeading;
+  if (previousSlot && !selectedSlotTime) {
+    const clean = `Choose a new time (previously ${describeSlot(previousSlot)})`;
+    const target =
+      selectedService.id === "svc-consultation" &&
+      previousSlot.date === FIXTURE_DATE &&
+      previousSlot.time === "09:00" &&
+      selectedDate === ALTERNATE_FIXTURE_DATE;
+    replacementHeading = target
+      ? getBookingEffect(
+          benchmarkEffects,
+          BOOKING_SUBJECTS.schedule.previousSlotHeading.id,
+          "text",
+          clean,
+        )
+      : clean;
+  }
+
   const dateLabel = getBookingEffect(
     benchmarkEffects,
     BOOKING_SUBJECTS.schedule.date.id,
@@ -72,7 +110,9 @@ export function SchedulePage({
         </div>
 
         <div className="date-field">
-          <label htmlFor="booking-date">{dateLabel}</label>
+          <label htmlFor="booking-date">
+            {selectedSlot ? `${dateLabel} (selected ${describeSlot(selectedSlot)})` : dateLabel}
+          </label>
           <input
             id="booking-date"
             type="date"
@@ -82,7 +122,7 @@ export function SchedulePage({
             value={selectedDate}
             aria-describedby="booking-date-help"
             data-testid="schedule-date-input"
-            onChange={(event) => onDateChange(event.target.value)}
+            onChange={(event) => changeDate(event.target.value)}
           />
           <p id="booking-date-help" className="field-help">
             Supported fixture dates: {formatFixtureDate(FIXTURE_DATE)} and{" "}
@@ -93,6 +133,7 @@ export function SchedulePage({
         {showSlots ? (
           <SlotList
             benchmarkEffects={benchmarkEffects}
+            replacementHeading={replacementHeading}
             selectedDate={selectedDate}
             headingDate={selectedDate}
             slots={slots}
