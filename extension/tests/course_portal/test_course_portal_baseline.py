@@ -19,6 +19,7 @@ EXPECTED_TITLES = {
   "grades": ("Grades - Autumn term | Halden Academy", "en"),
   "enroll": ("Enroll | Halden Academy", "en"),
   "help": ("Help | Halden Academy", "en"),
+  "quiz-1": ("Module 1 quiz | Halden Academy", "en"),
 }
 
 

@@ -70,6 +70,7 @@ export const COURSE_BENCHMARK_SEEDS = Object.freeze({
   shareCopyLinkEmails: "cp-sem-072",
   enrollmentConfirmationWrongCourse: "cp-sem-074",
   birthYearAutocompleteCardExpirationYear: "cp-sem-077",
+  quizPositionWrong: "cp-sem-078",
 });
 
 export const COURSE_BENCHMARK_SEED_IDS = Object.freeze(

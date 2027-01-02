@@ -9,6 +9,13 @@ export const COURSE_CLEAN_PROFILE = "course-portal-clean";
 
 const S = COURSE_BENCHMARK_SEEDS;
 
+const QUIZ_PROFILE = "course-portal-cp-sem-078";
+const QUIZ_CLEAN_PROFILE = `${QUIZ_PROFILE}-clean`;
+
+export function enablesFullQuiz(profileId) {
+  return profileId === QUIZ_PROFILE || profileId === QUIZ_CLEAN_PROFILE;
+}
+
 export const COURSE_PROFILES = Object.freeze({
   [COURSE_CLEAN_PROFILE]: Object.freeze([]),
   "course-portal-cp-sem-001": Object.freeze([S.lesson1CaptionRegionCountThree]),
@@ -82,6 +89,8 @@ export const COURSE_PROFILES = Object.freeze({
   "course-portal-cp-sem-072": Object.freeze([S.shareCopyLinkEmails]),
   "course-portal-cp-sem-074": Object.freeze([S.enrollmentConfirmationWrongCourse]),
   "course-portal-cp-sem-077": Object.freeze([S.birthYearAutocompleteCardExpirationYear]),
+  [QUIZ_CLEAN_PROFILE]: Object.freeze([]),
+  [QUIZ_PROFILE]: Object.freeze([S.quizPositionWrong]),
 });
 
 export function resolveCourseProfile(

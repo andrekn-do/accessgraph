@@ -49,6 +49,7 @@ export const COURSE_SUBJECTS = Object.freeze({
     cardHeadingSpanish: subject("course.catalog.card.spanish.heading", "course-card-heading-spanish", "Conversational Spanish card heading."),
   }),
   course: Object.freeze({
+    quizPosition: subject("course.dataAnalysis.quizPosition", "quiz-position", "Current question heading in the Module 1 quiz."),
     portrait: subject("course.dataAnalysis.portrait", "instructor-portrait", "Lead instructor portrait image."),
     tocAssessment: subject("course.dataAnalysis.toc.assessment", "toc-assessment", "On-page contents link to assessment criteria."),
     tocSchedule: subject("course.dataAnalysis.toc.schedule", "toc-schedule", "On-page contents link to the course schedule."),

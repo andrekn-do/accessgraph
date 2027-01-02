@@ -5,7 +5,7 @@ import {
   resolveCourseEffects,
   useCourseEffect,
 } from "./benchmark/effects.js";
-import { getConfiguredCourseProfileId, resolveCourseProfile } from "./benchmark/profiles.js";
+import { enablesFullQuiz, getConfiguredCourseProfileId, resolveCourseProfile } from "./benchmark/profiles.js";
 import { COURSE_SUBJECTS } from "./benchmark/subjects.js";
 import { AppLink } from "./components/AppLink.jsx";
 import { CatalogPage } from "./components/CatalogPage.jsx";
@@ -184,6 +184,7 @@ export default function App() {
               leaveCourse,
               completedLessons,
               completeLesson,
+              fullQuiz: enablesFullQuiz(courseProfileId),
               cleanInitialState,
             })}
           </div>
@@ -268,7 +269,7 @@ function renderRoute(route, props) {
     case "course-visual-design":
       return <VisualDesignCoursePage onNavigate={navigate} />;
     case "quiz-1":
-      return <QuizPage onNavigate={navigate} />;
+      return <QuizPage onNavigate={navigate} fullQuiz={props.fullQuiz} />;
     case "course-spanish":
       return <SpanishCoursePage onNavigate={navigate} />;
     case "course-spanish-intro":

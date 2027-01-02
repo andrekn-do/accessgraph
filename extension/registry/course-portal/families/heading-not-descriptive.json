@@ -327,6 +327,80 @@
     }
    ],
    "validation_approach": "Verify clean and seeded confirmation behavior and an equivalent clean Data Analysis Basics destination. Future acquisition must retain the populated Course choice source and the actual contextual submit trigger. Both stages share the route-level CP-S010 identity. The backward direction and expected incoming transition are review metadata; the frozen recovery scorer does not enforce incoming-action identity. A matching destination heading alone does not establish a violation."
+  },
+  {
+   "variant_id": "cp-sem-078",
+   "candidate_type": "heading-not-descriptive",
+   "app": "course-portal",
+   "profile": "course-portal-cp-sem-078",
+   "clean_profile": "course-portal-cp-sem-078-clean",
+   "workflow_state": "CP-S012 /course/data-analysis/quiz-1 after saving the first answer and advancing once",
+   "baseline_behavior": "Next question advances from Question 1 of 3 to Question 2 of 3 with an unanswered question about the mean.",
+   "seeded_behavior": "Change only the second heading to Question 3 of 3. Preserve the actual prompt, answers, scoring and progression.",
+   "why_semantic": "The heading skips a position after one advance. The current question and answer form do not independently establish its position.",
+   "expected_candidate": {
+    "candidate_type": "heading-not-descriptive",
+    "type": "heading-not-descriptive",
+    "selection_reason": "heading_with_section_context_evidence"
+   },
+   "risk_subjectivity": "low",
+   "expected_human_judgment": "violation",
+   "graph_context_needed": "required",
+   "transition_direction": "backward",
+   "expected_incoming_transition": {
+    "source_benchmark_state_ids": ["CP-S012"],
+    "source_focused_state_name": "quiz-first-saved",
+    "action": {
+     "type": "click",
+     "selector": "[data-testid=\"quiz-next\"]",
+     "text": "Next question",
+     "accessible_name": "Next question"
+    },
+    "destination_benchmark_state_ids": ["CP-S012"],
+    "destination_focused_state_name": "quiz-second-unanswered"
+   },
+   "expected_state": {
+    "routes": ["/course/data-analysis/quiz-1"],
+    "benchmark_state_ids": ["CP-S012"]
+   },
+   "mutation_targets": [
+    {
+     "subject": "course.dataAnalysis.quizPosition",
+     "mutation_property": "text"
+    }
+   ],
+   "expected_evidence": {
+    "bucket": "headings",
+    "primary_evidence_key": "heading",
+    "selector_hint": "[data-testid=\"quiz-position\"]",
+    "attributes": {
+     "tag": "h2",
+     "level": 2,
+     "text": "Question 3 of 3",
+     "accessible_name": "Question 3 of 3"
+    },
+    "candidate_evidence": {
+     "primary": {
+      "heading": {
+       "tag": "h2",
+       "level": 2,
+       "text": "Question 3 of 3",
+       "accessible_name": "Question 3 of 3"
+      }
+     }
+    },
+    "context": {
+     "route": "/course/data-analysis/quiz-1",
+     "purpose_evidence": "The preceding heading says Question 1 of 3. Next question advances one position."
+    }
+   },
+   "wcag_wai_basis": [
+    {
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+     "criterion": "2.4.6 Headings and Labels"
+    }
+   ],
+   "validation_approach": "Compare the first saved question, incoming Next question action and unanswered destination. Verify only the position heading changes and that both profiles advance to the same final question and score. A heading match alone is not a judgment."
   }
  ]
 }

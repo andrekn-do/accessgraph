@@ -88,6 +88,7 @@ export const COURSE_EFFECTS = Object.freeze([
   effect(S.shareCopyLinkEmails, T.course.shareCopyLink, "resultMessage", "Link emailed to you."),
   effect(S.birthYearAutocompleteCardExpirationYear, T.enroll.birthYear, "autocomplete", "cc-exp-year"),
   effect(S.enrollmentConfirmationWrongCourse, T.enroll.confirmationHeading, "text", "Enrollment request for Data Analysis Basics received"),
+  effect(S.quizPositionWrong, T.course.quizPosition, "text", "Question 3 of 3"),
 ]);
 
 export function resolveCourseEffects(

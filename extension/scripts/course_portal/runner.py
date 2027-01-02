@@ -36,6 +36,7 @@ STATE_ROUTES = {
   "grades": ("/grades", "Grades"),
   "enroll": ("/enroll", "Enroll in a course"),
   "help": ("/help", "Help"),
+  "quiz-1": ("/course/data-analysis/quiz-1", "Module 1 quiz"),
 }
 SUPPORTED_FUNCTIONAL_STATES = tuple(STATE_ROUTES)
 
@@ -63,6 +64,7 @@ BENCHMARK_STATE_IDS = {
   "grades": "CP-S009",
   "enroll": "CP-S010",
   "help": "CP-S011",
+  "quiz-1": "CP-S012",
 }
 
 

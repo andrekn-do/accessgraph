@@ -13,7 +13,8 @@
   "/course/spanish/intro": "CP-S008",
   "/grades": "CP-S009",
   "/enroll": "CP-S010",
-  "/help": "CP-S011"
+  "/help": "CP-S011",
+  "/course/data-analysis/quiz-1": "CP-S012"
  },
  "family_files": [
   "families/aria-state-mismatch.json",
